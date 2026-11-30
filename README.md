@@ -35,10 +35,10 @@ Development proceeds through eight milestones, each closed by a gate with explic
 |---|---|---|---|
 | **M0** Plan | Specification, peer review, decisions | Review closed with no open Blocker or Major findings; decisions 1–6 answered | **Closed** (2026-11-29) |
 | **M1** Math core | `js/core/*.js` and unit suites T1–T9 | T1–T9 pass; v2 parity digest matches; exhaustive invariant run has zero failures | **Closed** (2026-11-30); see Section 8 for the evidence |
-| M2 | Application shell, Keys view, Machine view (3D scene) | T10, T11 and T11c pass; all colour pairs meet WCAG AA | Not started |
-| M3 | Crypto view and Text view | OAEP interoperates with Node `crypto` at 1024, 2048 and 4096 bits | Not started |
-| M4 | Lessons, quiz, Live lab | AC09 and AC19 pass | Not started |
-| M5 | Progressive web app and build | Installs from `http://127.0.0.1:8765` and reloads offline | Not started |
+| M2 | Application shell, Keys view, Machine view (3D scene) | T10, T11 and T11c pass; all colour pairs meet WCAG AA | **In progress.** The shell is built; the Keys view is partly written and unverified; the Machine view and 3D renderer do not exist yet. |
+| M3 | Crypto view and Text view | OAEP interoperates with Node `crypto` at 1024, 2048 and 4096 bits | Partly written; unverified |
+| M4 | Lessons, quiz, Live lab | AC09 and AC19 pass | Lesson data written; views not yet written; unverified |
+| M5 | Progressive web app and build | Installs from `http://127.0.0.1:8765` and reloads offline | Service worker, manifest, icons and build script partly written; unverified |
 | M6 | Verification | Playwright suite, screenshots, re-measured performance | Not started |
 | M7 | Release | Private link, archive, `SHA256SUMS`, Izzguol handoff | Not started |
 
@@ -87,7 +87,7 @@ rsa-block-lab/
     └── review-fixes-draft.md     Record of the peer-review corrections
 ```
 
-The application shell, views, styles, service worker and build script are introduced in milestones M2 through M5 and are not yet present.
+The application shell (`index.html`, `css/app.css`, `js/app.js`, `js/ui/dom.js`, `js/ui/store.js`) is built. The views, the 3D renderer, the service worker and the build script are being written in milestones M2 through M5; those files are committed as unverified snapshots, and some of them (the Machine, Learn and Quiz views and `scene3d.js`) do not exist yet.
 
 ---
 
@@ -179,7 +179,7 @@ All integers are `BigInt`. A function that can fail because of user input return
 | `i2osp(x, len)`, `os2ip(bytes)` | Integer-to-octet-string conversions as defined in RFC 8017, §4. |
 | `randomBytes`, `randomBits`, `randomBelow`, `randomBetween` | Uniform random values drawn from `crypto.getRandomValues`; `randomBelow` uses rejection sampling and therefore has no modulo bias. |
 | `ratio(num, den)`, `ratioText(num, den, places)` | An exact reduced fraction, and its decimal expansion rounded half away from zero, computed without floating point. |
-| `shorten(n)` | The display rule for long numbers, for example `1797693134…8224137216 (617 digits)`. |
+| `shorten(n)` | The display rule for long numbers, for example `3231700607…9596230656 (617 digits)`, which is 2²⁰⁴⁸. |
 
 ### 5.2 `RBL.primes`
 
@@ -416,15 +416,6 @@ The timings below were produced by `node tests/oracles/bench.js` on 2026-11-30 i
 | Atlas for p < q < 300, φ mode (`machine.atlas`) | 1.53 s (n = 1) |
 
 An earlier set of figures, measured on 2026-11-29 with standalone scripts that are not part of this repository, has been withdrawn, because those figures could not be reproduced from the repository.
-
----|---|
-| Key pair, N = 2048 bits | Median 243 ms (range 191–362 ms, n = 6) |
-| Key pair, N = 4096 bits | Median 2,368 ms (range 1,124–3,297 ms, n = 3) |
-| Decryption, 2048 bits, direct cᵈ mod N | Median 9.77 ms (n = 20) |
-| Decryption, 2048 bits, CRT | Median 2.98 ms (n = 20); ratio of medians 3.28 |
-| Block machine, 2048-bit φ, random e | Median 0.33 ms for a median of 1,212 steps (n = 20) |
-| Every coprime e for M = 99,380,952 | 10.5 s (n = 1) |
-| Atlas for p < q < 300, φ mode | 2.49 s (n = 1) |
 
 ---
 
