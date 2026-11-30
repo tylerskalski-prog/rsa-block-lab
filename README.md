@@ -34,7 +34,7 @@ Development proceeds through eight milestones, each closed by a gate with explic
 | Milestone | Scope | Exit criterion (gate) | Status |
 |---|---|---|---|
 | **M0** Plan | Specification, peer review, decisions | Review closed with no open Blocker or Major findings; decisions 1–6 answered | **Closed** (2026-11-29) |
-| **M1** Math core | `js/core/*.js` and unit suites T1–T9 | T1–T9 pass; v2 parity digest matches; exhaustive invariant run has zero failures | **Complete; pending review** (2026-11-30) |
+| **M1** Math core | `js/core/*.js` and unit suites T1–T9 | T1–T9 pass; v2 parity digest matches; exhaustive invariant run has zero failures | **Closed** (2026-11-30); see Section 8 for the evidence |
 | M2 | Application shell, Keys view, Machine view (3D scene) | T10, T11 and T11c pass; all colour pairs meet WCAG AA | Not started |
 | M3 | Crypto view and Text view | OAEP interoperates with Node `crypto` at 1024, 2048 and 4096 bits | Not started |
 | M4 | Lessons, quiz, Live lab | AC09 and AC19 pass | Not started |
@@ -44,7 +44,7 @@ Development proceeds through eight milestones, each closed by a gate with explic
 
 ### Milestone M1 progress
 
-All nine suites run together pass: 96 of 96 tests, with no failures or skipped tests, in 48 s (`node --test`, 2026-11-30). The independent oracle run (`tests/oracles/run-all.js`) also passes, and the parity digest matches version 2.
+On 2026-11-30, `node --test` (no directory argument) ran 97 tests in 51.5 s: the 96 tests of suites T1–T9 and the README/API consistency check. All 97 passed, with none failed or skipped. The independent oracle run (`node tests/oracles/run-all.js`) passed. Both parity scripts printed 156,219 lines and the digest `e19032147a95c757aea59d6b1b2482c8567f8b6066b0f2e57b2861012e99a71f`, and `node tests/oracles/provenance.js` reproduced every figure in Sections 6.5, 6.6 and 8.3.
 
 | Module | File | Suites | State |
 |---|---|---|---|
@@ -172,6 +172,7 @@ All integers are `BigInt`. A function that can fail because of user input return
 | `parseUInt(str)` | Parses a non-negative decimal integer; single spaces or underscores between digits are accepted. Returns `null` for any other input. |
 | `bitLength(n)`, `byteLength(n)`, `popcount(n)`, `digits(n)` | Size measures of an integer. |
 | `mod(a, n)` | The non-negative residue in `[0, n)`. JavaScript's `%` operator truncates toward zero and can return a negative value. |
+| `abs(a)` | The absolute value of a `BigInt`. |
 | `gcd(a, b)`, `lcm(a, b)`, `egcd(a, b)` | Greatest common divisor, least common multiple, and the extended form `{ g, x, y }` with `a·x + b·y = g`. |
 | `modInv(a, n)` | The inverse of `a` modulo `n`, or `null` when `gcd(a, n) ≠ 1`. |
 | `modPow(b, x, n)` | Left-to-right binary exponentiation; returns `0n` when `n = 1`. |
@@ -221,16 +222,21 @@ The flags are `ownExponentLambda` (e² ≡ 1 mod λ, meaning that e serves as it
 
 ### 5.5 `RBL.sha256`
 
-`sha256(bytes)` returns the 32-byte digest defined in FIPS 180-4. It is synchronous, so it does not depend on `crypto.subtle`. `utf8(str)` and `hex(bytes)` are conversion helpers.
+| Function | Description |
+|---|---|
+| `sha256(bytes)` | The 32-octet SHA-256 digest of a `Uint8Array`, as defined in FIPS 180-4. It is synchronous and therefore does not depend on `crypto.subtle`. |
+| `utf8(str)`, `hex(bytes)` | Conversion helpers: the UTF-8 octets of a string, and the lowercase hexadecimal text of an octet array. |
 
 ### 5.6 `RBL.oaep`
 
 | Function | Description |
 |---|---|
+| `HLEN` | The SHA-256 output length, hLen = 32 octets. |
+| `lHash()` | SHA-256 of the empty label L, returned as a fresh copy on each call. |
 | `mgf1(seed, len)` | The mask generation function MGF1 with SHA-256 (RFC 8017, Appendix B.2.1). |
 | `encode(M, k, opts)`, `decode(EM, k)` | EME-OAEP encoding and decoding (§7.1.1 step 2 and §7.1.2 step 3). Decoding performs the same work whichever check fails. |
-| `encrypt(M, key)` | RSAES-OAEP-ENCRYPT. It returns the ciphertext as exactly k octets, together with a full trace for teaching. |
-| `decrypt(C, key)` | RSAES-OAEP-DECRYPT. Before the RSA step it rejects a ciphertext whose length differs from k octets, a ciphertext representative c ≥ N, and k < 66 (§7.1.2 steps 1b, 1c and 2b). It reports the single generic error `decryption error`; the field `detail` exists only for the teaching view. |
+| `encrypt(M, key)` | RSAES-OAEP-ENCRYPT (§7.1.1). It rejects a message with mLen > k − 2hLen − 2 = k − 66 as `message too long` (step 1b), and otherwise returns the ciphertext as exactly k octets, together with a full trace for teaching. The separate error `k too small` for k < 66 is an addition of this application for teaching: the RFC has no such encryption step, because for k < 66 the bound k − 66 is negative and every message already fails step 1b. |
+| `decrypt(C, key)` | RSAES-OAEP-DECRYPT (§7.1.2). It rejects a ciphertext whose length is not k octets (step 1b), k < 2hLen + 2 = 66 (step 1c), and a ciphertext representative c ≥ N (step 2b, through RSADP §5.1.2 step 1), all before any decoding. Every failure is reported as the single generic error `decryption error`; the field `detail` exists only for the teaching view. |
 
 ### 5.7 `RBL.text`
 
@@ -243,7 +249,15 @@ The flags are `ownExponentLambda` (e² ≡ 1 mod λ, meaning that e serves as it
 
 ### 5.8 `RBL.quiz`
 
-`prng(seed)` is the mulberry32 generator, which is used only for questions and never for keys. `newSeed()` draws 32 bits from the secure source. `TYPES` lists the question types Q1–Q9. `generate(type, difficulty, seed)` produces a question, its exact answer and a worked solution, and is deterministic for a given seed. `check(question, input)` grades a response.
+| Function | Description |
+|---|---|
+| `prng(seed)` | The mulberry32 generator. It is used only to generate questions, never for keys. |
+| `newSeed()` | A 32-bit seed drawn from the secure random source. |
+| `TYPES` | The question types Q1–Q9. |
+| `generate(type, difficulty, seed)` | A question, its exact answer and a worked solution; the result is deterministic for a given seed. |
+| `check(question, input)` | Grades a response and returns the expected answer. |
+
+The test `tests/readme-api.test.js` fails if the names in the first column of any table in this section differ from the module's actual exports.
 
 ---
 
@@ -302,7 +316,7 @@ Key generation follows FIPS 186-5, Appendix A.1.3, and applies the criteria of A
 - The public exponent is odd and at least 3, and gcd(e, p − 1) = gcd(e, q − 1) = 1.
 - Candidates are redrawn at most 5·nlen times for p and 10·nlen times for q.
 - The primes satisfy q ≠ p and, when b > 100, |p − q| > 2^(b−100).
-- The public exponent must satisfy e < M in the active mode. In λ mode at small sizes this condition can fail: with e = 65537 it fails for 39 of 7,750 prime pairs at 24 bits, 25 pairs at 26 bits, 5 at 28 bits and none at 30 bits. When it fails, q is redrawn.
+- The public exponent must satisfy e < M in the active mode. In λ mode at small sizes this condition can fail: with e = 65537 it fails for 39 of 7,750 prime pairs at 24 bits, 25 of 25,651 at 26 bits, 5 of 92,665 at 28 bits and 0 of 309,291 at 30 bits. (The pairs are all p < q of b-bit primes with the top two bits set and gcd(65537, p − 1) = 1; reproduced by `node tests/oracles/provenance.js`.) When it fails, q is redrawn.
 
 Keys shorter than 2048 bits, and exponents below 2¹⁶, do not conform to FIPS 186-5. The application offers them for teaching and labels them accordingly.
 
@@ -312,11 +326,18 @@ Keys shorter than 2048 bits, and exponents below 2¹⁶, do not conform to FIPS 
 m₁ = c^dP mod p,   m₂ = c^dQ mod q,   h = qInv·(m₁ − m₂) mod p,   m = m₂ + h·q
 ```
 
-The quantity m₁ − m₂ may be negative, so h must be computed as a non-negative residue (`bigmath.mod`). A direct use of `%` gives incorrect results in 1,138,675 of 2,430,562 test cases.
+The quantity m₁ − m₂ may be negative, so h must be computed as a non-negative residue (`bigmath.mod`). Using JavaScript's `%` directly gives an incorrect m in 1,138,675 of 2,430,562 cases, whereas the non-negative residue gives none. The case set is every ordered pair of distinct primes p, q ≤ 31, every e with 3 ≤ e < φ and gcd(e, φ) = 1, and every message 0 ≤ m < N. It is reproduced by `node tests/oracles/provenance.js`.
 
 ### 6.7 RSAES-OAEP with SHA-256
 
-With hLen = 32 and an empty label, the message length must satisfy mLen ≤ k − 2·hLen − 2 = k − 66. RFC 8017 rejects k < 66; at k = 66 only the empty message fits, so a message of at least one octet requires k ≥ 67, that is, N ≥ 529 bits.
+With hLen = 32 and an empty label, RFC 8017 imposes two distinct length conditions.
+
+| Operation | RFC 8017 step | Condition rejected | Error |
+|---|---|---|---|
+| Encryption | §7.1.1, step 1b | mLen > k − 2hLen − 2, that is, mLen > k − 66 | `message too long` |
+| Decryption | §7.1.2, step 1c | k < 2hLen + 2, that is, k < 66 | `decryption error` |
+
+Decryption also rejects a ciphertext that is not k octets long (§7.1.2, step 1b) and a ciphertext representative c ≥ n (§7.1.2, step 2b). At k = 66 (N of 521 to 528 bits), only the empty message can be encrypted; a message of at least one octet requires k ≥ 67, that is, N ≥ 529 bits.
 
 ```text
 DB = lHash ‖ PS ‖ 0x01 ‖ M        (k − 33 octets)
@@ -349,19 +370,19 @@ Floating-point arithmetic appears only where a result is not displayed: in loop 
 
 ### 8.1 Unit suites
 
-Each suite takes its expected values from an independent source (a sieve, the oracles in `tests/oracles/`, or Node's `crypto` module) and never from the code under test.
+Each suite takes its expected values from an independent source (a sieve, the oracles in `tests/oracles/`, or Node's `crypto` module) and never from the code under test. The times below are wall-clock times for each file run alone (`node --test tests\<file>`) on 2026-11-30 in the development environment.
 
 | Suite | Scope | Principal checks | Result |
 |---|---|---|---|
-| T1 | `bigmath` | `modPow` checked exhaustively for b, x < 64 and n < 256; the `egcd` identity for 10⁵ random pairs of up to 4096 bits; `modInv` for every a < n ≤ 300; I2OSP/OS2IP for every length from 0 to 600 octets; 10⁶ draws from `randomBelow`; exact `ratioText` checked against long division | 9 of 9 pass |
-| T2 | `primes` | Agreement with a sieve for every n < 10⁶; the strong test called directly on Carmichael numbers and on strong pseudoprimes to base 2; rejection of ψ₅, ψ₇ and the true ψ₁₂; ψ₁₃ rejected through the random-base path; Mersenne primes 2¹²⁷ − 1 and 2⁵²¹ − 1; generated keys checked against every rule in Section 6.5 | 13 of 13 pass (3.7 s) |
-| T3 | `machine` | Every key with primes p < q < 100 in both modes (156,219 keys in φ mode and 54,119 in λ mode): I1–I6, the bound and e·d ≡ 1 (mod M); histograms and maxima equal to the oracle; exhaustive distributions for M = 40, 8448 and 10⁶ | 11 of 11 pass (2.7 s) |
-| T4 | `rsa` parity | The 156,219 lines `p,q,e,d,c,m`, produced by `deriveKey`, `encrypt` and `decrypt`, reproduce the version 2 digest exactly; the Python reference is also run and compared when available | 4 of 4 pass |
-| T5 | `rsa` | Every key with N ≤ 300 in both modes round-trips for every message, directly and by CRT; the fixed-point formula is checked against direct counts for all 141,086 (key, e) pairs with N < 2000; square-and-multiply is checked exhaustively for b, x < 64 and n < 256; lap counts, including the m = 10ʲ case; the warning flags over all 210,338 keys with p < q < 100; every validation error of Appendix C | 12 of 12 pass (T4 and T5 together: 11.8 s) |
-| T6 | `sha256` | Four standard vectors and 5,000 random inputs, compared with Node `crypto` | 4 of 4 pass |
-| T7 | `oaep` | Every message length from 0 to k − 66 at 1024, 2048 and 4096 bits, interoperating in both directions with Node `privateDecrypt` and `publicEncrypt`; single-octet tampering, c + N and wrong-length inputs all rejected | 15 of 15 pass (T6 and T7 together: 20.8 s) |
-| T8 | `text` | Alphabet thresholds; round trips; UTF-8 including four-octet sequences; leading zero octets; 1,000 toy-padding draws per key | 8 of 8 pass |
-| T9 | `quiz` | 10,000 questions per type checked against the brute-force oracle; seed replay | 20 of 20 pass |
+| T1 | `bigmath` | `modPow` checked exhaustively for b, x < 64 and n < 256; the `egcd` identity for 10⁵ random pairs of up to 4096 bits; `modInv` for every a < n ≤ 300; I2OSP/OS2IP for every length from 0 to 600 octets; 10⁶ draws from `randomBelow`; exact `ratioText` checked against long division | 9 of 9 pass (46.4 s) |
+| T2 | `primes` | Agreement with a sieve for every n < 10⁶; the strong test called directly on Carmichael numbers and on strong pseudoprimes to base 2; rejection of ψ₅, ψ₇ and the true ψ₁₂; ψ₁₃ rejected through the random-base path; Mersenne primes 2¹²⁷ − 1 and 2⁵²¹ − 1; generated keys checked against every rule in Section 6.5 | 13 of 13 pass (3.3 s) |
+| T3 | `machine` | Every key with primes p < q < 100 in both modes (156,219 keys in φ mode and 54,119 in λ mode): I1–I6, the bound and e·d ≡ 1 (mod M); histograms and maxima equal to the oracle; exhaustive distributions for M = 40, 8448 and 10⁶ | 11 of 11 pass (2.5 s) |
+| T4 | `rsa` parity | The 156,219 lines `p,q,e,d,c,m`, produced by `deriveKey`, `encrypt` and `decrypt`, reproduce the version 2 digest exactly; the Python reference is also run and compared when available | 4 of 4 pass (1.7 s) |
+| T5 | `rsa` | Every key with N ≤ 300 in both modes round-trips for every message, directly and by CRT; the fixed-point formula is checked against direct counts for all 141,086 (key, e) pairs with N < 2000; square-and-multiply is checked exhaustively for b, x < 64 and n < 256; lap counts, including the m = 10ʲ case; the warning flags over all 210,338 keys with p < q < 100; every validation error of Appendix C | 12 of 12 pass (11.9 s) |
+| T6 | `sha256` | Four standard vectors and 5,000 random inputs, compared with Node `crypto` | 4 of 4 pass (0.2 s) |
+| T7 | `oaep` | Every message length from 0 to k − 66 at 1024, 2048 and 4096 bits, interoperating in both directions with Node `privateDecrypt` and `publicEncrypt`; single-octet tampering, c + N and wrong-length inputs all rejected | 15 of 15 pass (20.6 s) |
+| T8 | `text` | Alphabet thresholds; round trips; UTF-8 including four-octet sequences; leading zero octets; 1,000 toy-padding draws per key | 8 of 8 pass (0.1 s) |
+| T9 | `quiz` | 10,000 questions per type checked against the brute-force oracle; seed replay | 20 of 20 pass (8.8 s) |
 
 ### 8.2 Parity with version 2
 
@@ -376,14 +397,27 @@ Each suite takes its expected values from an independent source (a sieve, the or
 | Every coprime e for M = 99,380,952 | 29,807,999 values | Exact mean 14.9865 |
 | Atlas for p < q < 300 | 10,407,066 runs (φ) and 3,618,908 runs (λ), 14,025,974 in total | Counts agree with the plan |
 
+Every figure in this table is recomputed from the version 3 core by `node tests/oracles/provenance.js`, which also recomputes the figures in Sections 6.5 and 6.6 and exits with an error if any of them differs from this README. Its run on 2026-11-30 reproduced all 19 figures in 10 s.
+
 ---
 
 ## 9. Measured performance
 
-The measurements below were taken on 2026-11-29 in the development environment: Node 22.23.5 on Linux with four virtual CPUs. They describe that environment only. The application re-measures every timing on the user's own device, and milestone M6 records the results for the target personal computer and telephone.
+The timings below were produced by `node tests/oracles/bench.js` on 2026-11-30 in the development environment (Node 22.23.5, Linux, four virtual CPUs). The script uses the version 3 core. Timings vary with the machine and its load, so a re-run reproduces the procedure rather than the exact figures. The application itself re-measures on the user's device, and milestone M6 records the results for the target personal computer and telephone.
 
 | Operation | Result |
 |---|---|
+| Key pair, N = 2048 bits (`primes.generateKeySync`) | Median 253 ms (range 200–382 ms, n = 6) |
+| Key pair, N = 4096 bits | Median 2,116 ms (range 1,352–2,385 ms, n = 3) |
+| Decryption, 2048 bits, direct cᵈ mod N (`rsa.decrypt`) | Median 9.52 ms (range 9.25–10.0 ms, n = 20) |
+| Decryption, 2048 bits, CRT (`rsa.crt`) | Median 2.85 ms (range 2.78–3.14 ms, n = 20); ratio of medians 3.34 |
+| Block machine with full trace, 2048-bit φ, random e (`machine.run`) | Median 1.79 ms (range 0.70–3.66 ms, n = 20) for a median of 1,181 steps |
+| Every coprime e for M = 99,380,952 (`machine.distribution`) | 7.4 s (n = 1) |
+| Atlas for p < q < 300, φ mode (`machine.atlas`) | 1.53 s (n = 1) |
+
+An earlier set of figures, measured on 2026-11-29 with standalone scripts that are not part of this repository, has been withdrawn, because those figures could not be reproduced from the repository.
+
+---|---|
 | Key pair, N = 2048 bits | Median 243 ms (range 191–362 ms, n = 6) |
 | Key pair, N = 4096 bits | Median 2,368 ms (range 1,124–3,297 ms, n = 3) |
 | Decryption, 2048 bits, direct cᵈ mod N | Median 9.77 ms (n = 20) |

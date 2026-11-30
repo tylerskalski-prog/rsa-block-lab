@@ -248,8 +248,8 @@
     return { exact: false, digitsLo: lower + 1n, digitsHi: upper + 1n, landing };
   }
 
-  const api = { deriveKey, wrapMessage, encrypt, decrypt, crt, powSteps, lapCount, fixedPointCount, nearestCoprime,
-    _log2Bracket: log2Bracket };
+  // log2Bracket stays internal to lapCount; it is not part of the public interface.
+  const api = { deriveKey, wrapMessage, encrypt, decrypt, crt, powSteps, lapCount, fixedPointCount, nearestCoprime };
   root.RBL = Object.assign(root.RBL || {}, { rsa: api });
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
