@@ -108,7 +108,8 @@ console.log('E. Strong-probable-prime test: prime bases 2..41 passed');
   const psi = [
     ['psi5', 2152302898747n, [6763n, 10627n, 29947n]],
     ['psi7', 341550071728321n, [10670053n, 32010157n]],
-    ['psi12', 3317044064679887385961981n, [1287836182261n, 2575672364521n]],
+    ['psi13', 3317044064679887385961981n, [1287836182261n, 2575672364521n]],
+    ['psi12', 318665857834031151167461n, [399165290221n, 798330580441n]],
   ];
   for (const [name, n, factors] of psi) {
     const prod = factors.reduce((a, b) => a * b, 1n);

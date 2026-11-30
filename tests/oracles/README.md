@@ -65,8 +65,9 @@ sha256 e19032147a95c757aea59d6b1b2482c8567f8b6066b0f2e57b2861012e99a71f
 | spsp(2) 8321 | 2, 23, 41 | |
 | psi5 = 2152302898747 = 6763 x 10627 x 29947 | 2, 3, 5, 7, 11, 23, 31, 37 | Passes 2–11, fails 13 |
 | psi7 = 341550071728321 = 10670053 x 32010157 | 2, 3, 5, 7, 11, 13, 17, 19 | Passes 2–19, fails 23 |
-| psi12 = 3317044064679887385961981 = 1287836182261 x 2575672364521 | all 13 (2–41) | Composite: the factors multiply back |
+| psi13 = 3317044064679887385961981 = 1287836182261 x 2575672364521 | all 13 (2–41) | Composite: the factors multiply back. Earlier versions mislabelled this as psi12 (Sorenson & Webster 2015, Thm 1.1) |
+| psi12 = 318665857834031151167461 = 399165290221 x 798330580441 | 2–37, fails 41 | Composite: the factors multiply back |
 | 2^127 - 1, 2^521 - 1 | all 13 | Prime |
 | 2^128 + 1 | not all | Composite |
 
-These numbers matter for T2 (reviewer finding R2-01). The Carmichael and spsp(2) numbers are below 2000², and each has a factor below 2000, so the app's trial division rejects them before Miller–Rabin runs. T2 must therefore call the strong test directly with these numbers, and run the full primality path on psi5, psi7 and psi12, whose factors are all above 2000.
+These numbers matter for T2 (reviewer finding R2-01). The Carmichael and spsp(2) numbers are below 2000², and each has a factor below 2000, so the app's trial division rejects them before Miller–Rabin runs. T2 must therefore call the strong test directly with these numbers, and run the full primality path on psi5, psi7, psi12 and psi13, whose factors are all above 2000.
