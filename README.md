@@ -34,7 +34,7 @@ Development proceeds through eight milestones, each closed by a gate with explic
 | Milestone | Scope | Exit criterion (gate) | Status |
 |---|---|---|---|
 | **M0** Plan | Specification, peer review, decisions | Review closed with no open Blocker or Major findings; decisions 1–6 answered | **Closed** (2026-11-29) |
-| **M1** Math core | `js/core/*.js` and unit suites T1–T9 | T1–T9 pass; v2 parity digest matches; exhaustive invariant run has zero failures | **In progress** |
+| **M1** Math core | `js/core/*.js` and unit suites T1–T9 | T1–T9 pass; v2 parity digest matches; exhaustive invariant run has zero failures | **Complete; pending review** (2026-11-30) |
 | M2 | Application shell, Keys view, Machine view (3D scene) | T10, T11 and T11c pass; all colour pairs meet WCAG AA | Not started |
 | M3 | Crypto view and Text view | OAEP interoperates with Node `crypto` at 1024, 2048 and 4096 bits | Not started |
 | M4 | Lessons, quiz, Live lab | AC09 and AC19 pass | Not started |
@@ -44,12 +44,14 @@ Development proceeds through eight milestones, each closed by a gate with explic
 
 ### Milestone M1 progress
 
+All nine suites run together pass: 96 of 96 tests, with no failures or skipped tests, in 48 s (`node --test`, 2026-11-30). The independent oracle run (`tests/oracles/run-all.js`) also passes, and the parity digest matches version 2.
+
 | Module | File | Suites | State |
 |---|---|---|---|
 | Integer arithmetic | `js/core/bigmath.js` | T1 | Complete; verified |
 | Primality and key generation | `js/core/primes.js` | T2 | Complete; verified |
 | Block machine | `js/core/machine.js` | T3 | Complete; verified |
-| RSA key model and operations | `js/core/rsa.js` | T4, T5 | **Pending.** Implementation is under way; its tests have not yet been run by the coordinator. |
+| RSA key model and operations | `js/core/rsa.js` | T4, T5 | Complete; verified |
 | SHA-256 | `js/core/sha256.js` | T6 | Complete; verified |
 | RSAES-OAEP | `js/core/oaep.js` | T7 | Complete; verified |
 | Text encodings and toy padding | `js/core/text.js` | T8 | Complete; verified |
@@ -68,7 +70,7 @@ rsa-block-lab/
 │   ├── bigmath.js                Exact BigInt arithmetic and helpers
 │   ├── primes.js                 Trial division, Miller–Rabin, key generation
 │   ├── machine.js                Block machine (extended Euclid), invariants, exhaustive runs
-│   ├── rsa.js                    Key model, encryption, CRT, flags          [pending]
+│   ├── rsa.js                    Key model, encryption, CRT, flags
 │   ├── sha256.js                 FIPS 180-4 SHA-256
 │   ├── oaep.js                   RFC 8017 RSAES-OAEP with SHA-256 and MGF1
 │   ├── text.js                   Alphabets, UTF-8 blocks, toy random padding
@@ -202,9 +204,20 @@ All integers are `BigInt`. A function that can fail because of user input return
 | `distributionSteps(M)` | The generator form of `distribution`. |
 | `atlas(P, mode, opts)` | An exhaustive census over every key with primes p < q < P (P ≤ 300) and every coprime e. It returns `runs`, `hist`, `maxB`, `maxM`, the exact fraction `maxBoverM` and `maxBoverMText`. |
 
-### 5.4 `RBL.rsa` (pending)
+### 5.4 `RBL.rsa`
 
-This module implements the key model of the plan's Section 5.4 and the operations of its Section 5.6. The contracted interface is `deriveKey`, `wrapMessage`, `encrypt`, `decrypt`, `crt`, `powSteps`, `lapCount`, `fixedPointCount` and `nearestCoprime`. This section will be completed once suites T4 and T5 have been verified.
+| Function | Description |
+|---|---|
+| `deriveKey(p, q, e, mode)` | Validates the inputs in the order of the plan's Section 5.4: integers of at least 2, both prime, distinct, M ≥ 3, 1 < e < M, and gcd(e, M) = 1. The first failure is reported with the error codes `not-integer`, `too-small`, `not-prime`, `same-prime`, `no-usable-e`, `e-range` and `e-not-coprime`, together with a suggested correction such as the nearest primes or the nearest coprime exponent. On success it returns the full key: N, φ, λ, M, d (taken from the block machine and asserted equal to e⁻¹ mod M), dP, dQ, qInv, sizes, flags and the fixed-point count. Inputs may be `BigInt`, safe-integer `Number` values or decimal strings; the mode defaults to `'phi'`. |
+| `wrapMessage(m, N)` | Reduces m modulo N and adds an explanatory note when wrapping occurs. |
+| `encrypt(m, key)`, `decrypt(c, key)` | mᵉ mod N and cᵈ mod N. |
+| `crt(c, key)` | Decryption in Garner's form, returning dP, dQ, qInv, m₁, m₂, h and m. The value h is always a non-negative residue. |
+| `powSteps(b, x, n)` | The rows of left-to-right square-and-multiply, with exact counts of bitLength(x) − 1 squarings and popcount(x) − 1 multiplications. |
+| `lapCount(m, e, N)` | The exact number of full laps ⌊mᵉ / N⌋ when mᵉ has at most 2,000 digits. Beyond that, the digit count is bracketed by exact fixed-point bounds; the case m = 10ʲ is exact, with e·j + 1 digits. |
+| `fixedPointCount(e, p, q)` | (1 + gcd(e − 1, p − 1))·(1 + gcd(e − 1, q − 1)). |
+| `nearestCoprime(e, M)` | The exponent nearest to e that is coprime to M and lies in (1, M), or `null`. |
+
+The flags are `ownExponentLambda` (e² ≡ 1 mod λ, meaning that e serves as its own decryption exponent modulo λ), `closePrimes` (|p − q| ≤ 2^(b−100), evaluated only when b > 100, where b is the larger prime's bit length) and `eIsThree`.
 
 ### 5.5 `RBL.sha256`
 
@@ -343,8 +356,8 @@ Each suite takes its expected values from an independent source (a sieve, the or
 | T1 | `bigmath` | `modPow` checked exhaustively for b, x < 64 and n < 256; the `egcd` identity for 10⁵ random pairs of up to 4096 bits; `modInv` for every a < n ≤ 300; I2OSP/OS2IP for every length from 0 to 600 octets; 10⁶ draws from `randomBelow`; exact `ratioText` checked against long division | 9 of 9 pass |
 | T2 | `primes` | Agreement with a sieve for every n < 10⁶; the strong test called directly on Carmichael numbers and on strong pseudoprimes to base 2; rejection of ψ₅, ψ₇ and the true ψ₁₂; ψ₁₃ rejected through the random-base path; Mersenne primes 2¹²⁷ − 1 and 2⁵²¹ − 1; generated keys checked against every rule in Section 6.5 | 13 of 13 pass (3.7 s) |
 | T3 | `machine` | Every key with primes p < q < 100 in both modes (156,219 keys in φ mode and 54,119 in λ mode): I1–I6, the bound and e·d ≡ 1 (mod M); histograms and maxima equal to the oracle; exhaustive distributions for M = 40, 8448 and 10⁶ | 11 of 11 pass (2.7 s) |
-| T4 | `rsa` parity | The 156,219 lines `p,q,e,d,c,m` must reproduce the version 2 digest exactly | **Pending** |
-| T5 | `rsa` | Round trips, CRT, fixed points, square-and-multiply, lap count, warning flags, error codes | **Pending** |
+| T4 | `rsa` parity | The 156,219 lines `p,q,e,d,c,m`, produced by `deriveKey`, `encrypt` and `decrypt`, reproduce the version 2 digest exactly; the Python reference is also run and compared when available | 4 of 4 pass |
+| T5 | `rsa` | Every key with N ≤ 300 in both modes round-trips for every message, directly and by CRT; the fixed-point formula is checked against direct counts for all 141,086 (key, e) pairs with N < 2000; square-and-multiply is checked exhaustively for b, x < 64 and n < 256; lap counts, including the m = 10ʲ case; the warning flags over all 210,338 keys with p < q < 100; every validation error of Appendix C | 12 of 12 pass (T4 and T5 together: 11.8 s) |
 | T6 | `sha256` | Four standard vectors and 5,000 random inputs, compared with Node `crypto` | 4 of 4 pass |
 | T7 | `oaep` | Every message length from 0 to k − 66 at 1024, 2048 and 4096 bits, interoperating in both directions with Node `privateDecrypt` and `publicEncrypt`; single-octet tampering, c + N and wrong-length inputs all rejected | 15 of 15 pass (T6 and T7 together: 20.8 s) |
 | T8 | `text` | Alphabet thresholds; round trips; UTF-8 including four-octet sequences; leading zero octets; 1,000 toy-padding draws per key | 8 of 8 pass |
@@ -352,7 +365,7 @@ Each suite takes its expected values from an independent source (a sieve, the or
 
 ### 8.2 Parity with version 2
 
-`tests/oracles/v2_digest.py` imports the unmodified version 2 simulator (SHA-256 `8348f614…27dc`) and emits one line per pair (key, e) with primes p < q < 100, 1 < e < φ and gcd(e, φ) = 1. The Node oracle produces the same text independently. Both print 156,219 lines with the digest `e19032147a95c757aea59d6b1b2482c8567f8b6066b0f2e57b2861012e99a71f`. Suite T4 will require the version 3 core to reproduce this digest exactly.
+`tests/oracles/v2_digest.py` imports the unmodified version 2 simulator (SHA-256 `8348f614…27dc`) and emits one line per pair (key, e) with primes p < q < 100, 1 < e < φ and gcd(e, φ) = 1. The Node oracle produces the same text independently. Both print 156,219 lines with the digest `e19032147a95c757aea59d6b1b2482c8567f8b6066b0f2e57b2861012e99a71f`. Suite T4 confirms that the version 3 core reproduces this digest exactly.
 
 ### 8.3 Exhaustive census
 

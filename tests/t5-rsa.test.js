@@ -140,8 +140,11 @@ test('T5 lap count above 2,000 digits: digit count from the bracket, exact power
   }
   assert.ok(exact > 30);
   // huge exponent: still a proven digit count, matching log arithmetic
-  const big = R.lapCount(65537n, 2n ** 100n + 277n, N);
-  assert.ok(big.exact === false || big.digits > 0n);
+  const eBig = 2n ** 100n + 277n, big = R.lapCount(65537n, eBig, N);
+  const approx = Number(eBig) * Math.log10(65537);
+  const got = Number(big.exact ? big.digits : big.digitsLo);
+  assert.ok(Math.abs(got - approx) / approx < 1e-12, `digits ${got} vs ${approx}`);
+  assert.equal(big.landing, brute.modPowBig(65537n, eBig, N));
 });
 
 test('T5 flag e^2 ≡ 1 (mod λ) fires exactly where a brute check says so, over all keys p < q < 100', () => {
