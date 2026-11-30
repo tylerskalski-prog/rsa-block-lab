@@ -107,7 +107,11 @@
         if (e % CH === 0) yield { done: e, total: Mn };
       }
       out.min = out.n ? min : 0;
-      out.mean = out.n ? out.sum / out.n : 0;
+      // Exact mean as a reduced fraction plus exactly rounded text; no floating-point division.
+      const BM = root.RBL.bigmath;
+      out.meanExact = out.n ? BM.ratio(out.sum, out.n) : { num: 0n, den: 1n };
+      out.meanText = BM.ratioText(out.meanExact.num, out.meanExact.den, 4);
+      delete out.mean;
       return out;
     })();
   }
@@ -163,7 +167,9 @@
       }
       if (o.onProgress) o.onProgress({ done: i + 1, total: ps.length });
     }
-    return { runs, hist, maxBoverM: maxB / maxM, maxB, maxM };
+    const BM = root.RBL.bigmath;
+    const maxBoverM = BM.ratio(maxB, maxM);   // exact fraction, e.g. 4223/8448
+    return { runs, hist, maxB, maxM, maxBoverM, maxBoverMText: BM.ratioText(maxBoverM.num, maxBoverM.den, 5) };
   }
 
   const api = { run, checkInvariants, stepCount, distribution, distributionSteps, atlas };

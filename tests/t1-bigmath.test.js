@@ -68,3 +68,21 @@ test('T1 shorten follows the UI rule', () => {
   const s = B.shorten(10n ** 616n + 7n);
   assert.match(s, /^1000000000…0000000007 \(617 digits\)$/);
 });
+
+test('T1 ratio and ratioText are exact (no floating point)', () => {
+  assert.deepEqual(B.ratio(40, 15), { num: 8n, den: 3n });
+  assert.deepEqual(B.ratio(-6n, -4n), { num: 3n, den: 2n });
+  assert.equal(B.ratioText(8n, 3n, 4), '2.6667');
+  assert.equal(B.ratioText(1n, 8n, 2), '0.13');            // 0.125 rounds half away from zero
+  assert.equal(B.ratioText(-1n, 8n, 2), '-0.13');
+  assert.equal(B.ratioText(4223n, 8448n, 5), '0.49988');
+  assert.equal(B.ratioText(2n, 3n, 0), '1');
+  // agrees with exact long division for 10,000 random fractions
+  for (let i = 0; i < 10000; i++) {
+    const n = B.randomBelow(10n ** 12n), d = 1n + B.randomBelow(10n ** 9n);
+    const scaled = n * 10000n, q = scaled / d, rem = scaled % d;
+    const expect = 2n * rem >= d ? q + 1n : q;
+    const s = B.ratioText(n, d, 4);
+    assert.equal(BigInt(s.replace('.', '')), expect);
+  }
+});

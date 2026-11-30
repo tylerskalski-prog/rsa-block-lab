@@ -53,7 +53,7 @@ for (const mode of ['phi', 'lambda']) {
     }
     assert.equal(keys, ex.keys);
     assert.deepEqual(hist, ex.hist);
-    assert.equal(maxB / maxM, ex.ratio[0] / ex.ratio[1]);
+    assert.equal(maxB * ex.ratio[1], ex.ratio[0] * maxM);
     assert.equal(maxB * ex.ratio[1], ex.ratio[0] * maxM);
     // histogram must also equal the independent oracle's
     const oh = {};
@@ -71,20 +71,20 @@ test('T3 atlas(100, phi) and atlas(100, lambda): runs, histogram, max B/M', () =
     assert.equal(a.runs, ex.keys);
     assert.deepEqual(a.hist, ex.hist);
     assert.equal(a.maxB * ex.ratio[1], ex.ratio[0] * a.maxM);
-    assert.equal(a.maxBoverM, ex.ratio[0] / ex.ratio[1]);
+    assert.deepEqual(a.maxBoverM, RBL.bigmath.ratio(ex.ratio[0], ex.ratio[1]));
   }
 });
 
 test('T3 atlas(300) runs for every key and rejects P > 300', () => {
   const a = MC.atlas(300, 'phi');
-  assert.ok(a.runs > 156219 && a.maxBoverM < 0.5);
+  assert.ok(a.runs > 156219 && 2n * a.maxBoverM.num < a.maxBoverM.den);
   assert.throws(() => MC.atlas(301, 'phi'));
 });
 
 test('T3 distribution(40): 15 values, mean 2.6667, range 1-5, equals brute force', () => {
   const d = MC.distribution(40);
   assert.equal(d.n, 15);
-  assert.equal(d.mean.toFixed(4), '2.6667');
+  assert.equal(d.meanText, '2.6667');
   assert.equal(d.min, 1); assert.equal(d.max, 5);
   const oh = {}; let odd = 0;
   for (let e = 2; e < 40; e++) {
@@ -99,7 +99,7 @@ test('T3 distribution(40): 15 values, mean 2.6667, range 1-5, equals brute force
 test('T3 distribution(8448): 2,559 values, mean 7.0840, max 14', () => {
   const d = MC.distribution(8448);
   assert.equal(d.n, 2559);
-  assert.equal(d.mean.toFixed(4), '7.0840');
+  assert.equal(d.meanText, '7.0840');
   assert.equal(d.max, 14);
   let n = 0; for (let e = 2; e < 8448; e++) if (brute.gcdBinary(e, 8448) === 1) n++;
   assert.equal(n, 2559);
@@ -108,7 +108,7 @@ test('T3 distribution(8448): 2,559 values, mean 7.0840, max 14', () => {
 test('T3 distribution(10^6): 399,999 values, mean 11.1104, max 23', () => {
   const d = MC.distribution(1000000);
   assert.equal(d.n, 399999);
-  assert.equal(d.mean.toFixed(4), '11.1104');
+  assert.equal(d.meanText, '11.1104');
   assert.equal(d.max, 23);
 });
 

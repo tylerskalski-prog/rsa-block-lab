@@ -115,8 +115,27 @@
     return (neg ? '-' : '') + d.slice(0, o.head) + '…' + d.slice(-o.tail) + ' (' + d.length.toLocaleString('en-US') + ' digits)';
   }
 
+  /** Exact fraction num/den in lowest terms with den > 0 (accepts Number or BigInt integers). */
+  function ratio(num, den) {
+    num = BigInt(num); den = BigInt(den);
+    if (den === 0n) throw new RangeError('ratio: zero denominator');
+    if (den < 0n) { num = -num; den = -den; }
+    const g = gcd(num, den) || 1n;
+    return { num: num / g, den: den / g };
+  }
+  /** Exact decimal text of num/den with `places` digits, rounded half away from zero (no floating point). */
+  function ratioText(num, den, places) {
+    const r = ratio(num, den); const p = places === undefined ? 4 : places;
+    const neg = r.num < 0n; const n = neg ? -r.num : r.num;
+    const scale = 10n ** BigInt(p);
+    const q = (2n * n * scale + r.den) / (2n * r.den);   // floor(n*scale/den + 1/2)
+    let s = q.toString().padStart(p + 1, '0');
+    if (p > 0) s = s.slice(0, -p) + '.' + s.slice(-p);
+    return (neg && q !== 0n ? '-' : '') + s;
+  }
+
   const api = { parseUInt, bitLength, byteLength, popcount, digits, mod, abs, gcd, lcm, egcd, modInv, modPow,
-    i2osp, os2ip, randomBytes, randomBits, randomBelow, randomBetween, shorten };
+    i2osp, os2ip, randomBytes, randomBits, randomBelow, randomBetween, shorten, ratio, ratioText };
   root.RBL = Object.assign(root.RBL || {}, { bigmath: api });
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
