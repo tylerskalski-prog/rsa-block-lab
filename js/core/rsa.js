@@ -229,7 +229,7 @@
     const bm = B();
     if (m < 0n || e < 0n || N <= 0n) throw new RangeError('lapCount: bad arguments');
     const landing = bm.modPow(m, e, N);
-    const exactResult = (power) => ({ exact: true, power, laps: power / N, landing, digits: bm.digits(power) });
+    const exactResult = (power) => ({ exact: true, power, laps: power / N, landing, digits: BigInt(bm.digits(power)) });
     if (m <= 1n || e === 0n) return exactResult(e === 0n ? 1n : m);
     const bl = BigInt(bm.bitLength(m));
     // 2,000 digits < 6,644 bits; m^e has at least e·(bl − 1) + 1 bits
