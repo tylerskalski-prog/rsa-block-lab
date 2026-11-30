@@ -34,6 +34,16 @@ function record(where, problems, info) {
   rows.push({ where, result: problems.length ? 'FAIL' : 'pass', detail: problems.concat(info || []).join('; ') });
 }
 
+/* Root-relative path of a URL under the repo (file:///…/rsa-block-lab/x or http://127.0.0.1:8765/[dist/local/]x). */
+function relOf(url) {
+  const u = (url || '').replace(/[#?].*$/, '');
+  if (u.startsWith(ORIGIN + '/')) return u.slice(ORIGIN.length + 1).replace(/^dist\/local\//, '');
+  const base = pathToFileURL(ROOT).href + '/';
+  return u.startsWith(base) ? decodeURIComponent(u.slice(base.length)) : u;
+}
+/* A script that index.html lists but that does not exist in the repo yet (a view owned by another helper). */
+const isMissingFile = (rel) => /\.js$/.test(rel) && !/^[a-z]+:/.test(rel) && !fs.existsSync(path.join(ROOT, rel));
+
 /* Attach listeners that sort console output and failed requests into problems and reports. */
 function watch(page) {
   const log = { errors: [], missing: [] };
@@ -41,19 +51,21 @@ function watch(page) {
   page.on('console', (m) => {
     if (m.type() !== 'error') return;
     const t = m.text();
-    if (/ERR_FILE_NOT_FOUND|404 \(File not found\)|status of 404/.test(t)) return; // reported through requestfailed/response
+    const rel = relOf((m.location() || {}).url);
+    if (/Failed to load resource/.test(t) && isMissingFile(rel)) return; // reported through requestfailed/response
+    if (/ERR_FILE_NOT_FOUND/.test(t) && isMissingFile(rel)) return;
     if (/not built yet/.test(t)) return;
-    log.errors.push(`console: ${t}`);
+    log.errors.push(`console: ${t}${rel ? ` (${rel})` : ''}`);
   });
   page.on('requestfailed', (r) => {
-    const f = r.failure() ? r.failure().errorText : '';
-    const rel = r.url().replace(/^file:\/\/[^#?]*?rsa-block-lab\//, '').replace(ORIGIN + '/', '');
-    if (/ERR_FILE_NOT_FOUND/.test(f) || (r.url().startsWith(ORIGIN) && /ERR_FAILED|ERR_INTERNET_DISCONNECTED/.test(f) && /\.js$/.test(rel) && !fs.existsSync(path.join(ROOT, rel.replace(/^dist\/local\//, ''))))) {
-      log.missing.push(rel.replace(/^dist\/local\//, ''));
-    } else log.errors.push(`request failed: ${rel} (${f})`);
+    const rel = relOf(r.url());
+    if (isMissingFile(rel)) log.missing.push(rel);
+    else log.errors.push(`request failed: ${rel} (${r.failure() ? r.failure().errorText : ''})`);
   });
   page.on('response', (r) => {
-    if (r.status() === 404) { const rel = r.url().replace(ORIGIN + '/', '').replace(/^dist\/local\//, ''); if (/\.js$/.test(rel) && !fs.existsSync(path.join(ROOT, rel))) log.missing.push(rel); else log.errors.push(`404: ${rel}`); }
+    if (r.status() < 400) return;
+    const rel = relOf(r.url());
+    if (isMissingFile(rel)) log.missing.push(rel); else log.errors.push(`HTTP ${r.status()}: ${rel}`);
   });
   return log;
 }

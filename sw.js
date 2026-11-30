@@ -11,6 +11,9 @@ const PRECACHE = [];
 
 const CACHE = 'rbl-' + VERSION;
 const PREFIX = 'rbl-';
+// Unbuilt source copy (repo root): no precache list, so it caches nothing and leaves other rbl-* caches alone
+// (Cache Storage is shared per origin, and a built copy under dist/local/ may live on the same origin).
+const DEV = PRECACHE.length === 0;
 
 function hex(buf) {
   const b = new Uint8Array(buf);
@@ -35,6 +38,7 @@ async function notify(message) {
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
+    if (DEV) { await self.skipWaiting(); return; }
     // Fetch and verify everything first; nothing is cached unless every file matches (else install fails).
     const verified = await Promise.all(PRECACHE.map(fetchVerified));
     await caches.delete(CACHE); // a half-written cache of the same version must not survive
@@ -48,7 +52,7 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const names = await caches.keys();
+    const names = DEV ? [] : await caches.keys();
     await Promise.all(names.filter((n) => n.startsWith(PREFIX) && n !== CACHE).map((n) => caches.delete(n)));
     await self.clients.claim();
   })());
@@ -56,7 +60,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return; // passed through untouched
+  if (DEV || req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return; // passed through untouched
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const hit = await cache.match(req, { ignoreSearch: req.mode === 'navigate' });
