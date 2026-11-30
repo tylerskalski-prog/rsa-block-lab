@@ -1,8 +1,9 @@
-# Review fixes: replacement text, ready to apply
+# Review fixes: replacement text (all applied)
 
-Status: DRAFT, 2026-11-29. This is the exact text for each held fix in the plan doc "RSA Block Lab v3 Plan".
-It gets applied after R1 and R3 report, so the reviewers' quoted anchors stay valid until then.
-Already applied: R4-01, R4-04 and R4-08, plus decisions 1–6.
+Status: APPLIED, 2026-11-29. Every fix below is now in the plan doc "RSA Block Lab v3 Plan", and gate M0 is closed.
+Totals: 54 distinct findings (1 Blocker, 19 Major, 28 Minor, 6 Nit). All are Fixed except R2-11 (Nit, still Open): the NIST examples page is not reachable from the cloud session.
+Fix helpers F1–F3 applied the R1, R2 and R3 fixes in their own sections; they are summarised at the end of this file.
+This file keeps the R4 and R2 text as it was drafted, as the record.
 
 ## R4 fixes
 
@@ -56,3 +57,30 @@ Replace "(5.1)" with "(Math core, 5.1)", "in 7" with "in Lessons and quiz", and 
 - R2-09, Threat table: new row "While the local server runs it lists the served folder to any local page | Serve only the app folder; stop right after install".
 - R2-10, 5.3: "Key generation requires an odd e ≥ 3."
 - R2-11, T6: cite a source per vector.
+
+## Applied by fix helpers F1–F3 (summary)
+
+- **Blocker R1-01 / R2-12:** 13 bases (2–41) below ψ₁₃ = 3,317,044,064,679,887,385,961,981. The real ψ₁₂ = 318,665,857,834,031,151,167,461 is a must-reject test case.
+- **Math core:**
+  - Miller–Rabin bases by rejection sampling; the bound is worded as "a composite passes with probability ≤ 2⁻⁸⁰".
+  - FIPS 186-5 A.1.1 / A.1.3 cited; odd e ≥ 3; redraw caps of 5·nlen and 10·nlen; e < M in the active mode.
+  - Non-negative residue in CRT.
+  - OAEP decode checks len(C) = k and c < N, returns one generic error, and has no timing difference.
+- **3D:**
+  - Camera corrected: right-handed orthonormal basis, face shown iff n·w > 0.
+  - Draw order only over pairs whose screen outlines overlap, then a topological sort.
+  - Per-scene budget of 63 boxes.
+- **Platform:**
+  - `blob:` Worker with a 50 ms chunk fallback.
+  - `./` precached; install fetches with `{cache:'reload'}`; the hash check is described as detecting corruption, not tampering.
+  - 127.0.0.1:8765 used everywhere.
+- **Delivery:**
+  - You run the Stage D server yourself.
+  - `node --test` with no argument.
+  - The zip root holds `index.html`; Stage A has the MIME and Node ≥ 18 checks.
+- **Tests:**
+  - T2 calls the strong-probable-prime routine directly and must reject ψ₅, ψ₇ and the real ψ₁₂.
+  - T7 rejects c + N and a (k+1)-byte input.
+  - T11 tests full scenes against a z-buffer; new T11c checks the scene against the ledger.
+  - New AC19 covers the Live lab.
+- **Tokens:** `--accent` #2D69D5, `--cut` #C73B2B, and a new `--border-ui`. All 20 checked pairs pass WCAG AA.
