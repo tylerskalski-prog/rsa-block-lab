@@ -50,6 +50,7 @@
   function readInputs() { return { p: refs.inputs.p.value.trim(), q: refs.inputs.q.value.trim(), e: refs.inputs.e.value.trim() }; }
   function commitInputs() {
     clearTimeout(typingTimer); typingTimer = 0;
+    if (!ctx || !refs) return; // a blur can fire while the view is being torn down
     const next = readInputs(), cur = ctx.state.inputs || {};
     if (next.p === cur.p && next.q === cur.q && next.e === cur.e) return;
     ctx.setState({ inputs: next });

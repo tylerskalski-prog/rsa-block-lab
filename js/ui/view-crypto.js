@@ -63,7 +63,9 @@
   function update(state, changed) {
     if (!host) return;
     const relevant = ['route', 'message', 'inputs', 'mode', 'key'];
-    if (changed.includes('theme') && !changed.some((k) => relevant.includes(k))) { drawClock(); return; }
+    // app.js applies data-theme after the views are told, so redraw once the new colours are in force
+    if (changed.includes('theme')) setTimeout(drawClock, 0);
+    if (changed.includes('theme') && !changed.some((k) => relevant.includes(k))) return;
     if (!changed.some((k) => relevant.includes(k))) return;
     if (refs.input && document.activeElement !== refs.input && refs.input.value !== state.message) refs.input.value = state.message;
     render(state, changed.some((k) => k !== 'message'));
