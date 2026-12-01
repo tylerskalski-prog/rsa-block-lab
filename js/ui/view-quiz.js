@@ -121,7 +121,9 @@
       case 'Q7': {
         const pq = primesForN(g.N);
         if (!pq) return null;
-        return { label: 'Show this in the app', apply: load(pq[0], pq[1], g.e, 'phi', 'crypto', { message: g.m.toString() }) };
+        const usable = R.deriveKey(pq[0], pq[1], g.e, 'phi').ok;   // e need not be coprime to φ in this question type
+        return { label: 'Show this in the app', note: usable ? null : 'This e shares a factor with φ, so the Keys view shows why there is no key.',
+          apply: load(pq[0], pq[1], g.e, 'phi', usable ? 'crypto' : 'keys', { message: g.m.toString() }) };
       }
       case 'Q8': return { label: 'Show this in the app', apply: load(g.p, g.q, coprimeE(g.p, g.q, 'phi'), 'phi', 'crypto', { message: q.answer.toString() }) };
       case 'Q9': return { label: 'Show this in the app', apply: load(g.p, g.q, g.e, 'phi', 'keys') };

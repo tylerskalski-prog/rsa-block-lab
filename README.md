@@ -35,10 +35,10 @@ Development proceeds through eight milestones, each closed by a gate with explic
 |---|---|---|---|
 | **M0** Plan | Specification, peer review, decisions | Review closed with no open Blocker or Major findings; decisions 1–6 answered | **Closed** (2026-11-29) |
 | **M1** Math core | `js/core/*.js` and unit suites T1–T9 | T1–T9 pass; v2 parity digest matches; exhaustive invariant run has zero failures | **Closed** (2026-11-30); see Section 8 for the evidence |
-| M2 | Application shell, Keys view, Machine view (3D scene) | T10, T11 and T11c pass; all colour pairs meet WCAG AA | **In progress.** The shell is built; the Keys view is partly written and unverified; the Machine view and 3D renderer do not exist yet. |
-| M3 | Crypto view and Text view | OAEP interoperates with Node `crypto` at 1024, 2048 and 4096 bits | Partly written; unverified |
-| M4 | Lessons, quiz, Live lab | AC09 and AC19 pass | Lesson data written; views not yet written; unverified |
-| M5 | Progressive web app and build | Installs from `http://127.0.0.1:8765` and reloads offline | Service worker, manifest, icons and build script partly written; unverified |
+| M2 | Application shell, Keys view, Machine view (3D scene) | T10, T11 and T11c pass; all colour pairs meet WCAG AA | **Built and checked in the development environment** (2026-12-01): T10, T11, T11c pass; browser check passes. Not yet checked on the owner's devices. |
+| M3 | Crypto view and Text view | OAEP interoperates with Node `crypto` at 1024, 2048 and 4096 bits | **Built and checked in the development environment** (2026-12-01) |
+| M4 | Lessons, quiz, Live lab | AC09 and AC19 pass | **Built and checked in the development environment** (2026-12-01): T12 passes; every lesson checkpoint and 21 quiz questions checked in the browser |
+| M5 | Progressive web app and build | Installs from `http://127.0.0.1:8765` and reloads offline | **Built and checked in the development environment** (2026-12-01): service worker installs and the app reloads offline; `dist/local` is 351 KB |
 | M6 | Verification | Playwright suite, screenshots, re-measured performance | Not started |
 | M7 | Release | Private link, archive, `SHA256SUMS`, Izzguol handoff | Not started |
 
@@ -87,7 +87,7 @@ rsa-block-lab/
     └── review-fixes-draft.md     Record of the peer-review corrections
 ```
 
-The application shell (`index.html`, `css/app.css`, `js/app.js`, `js/ui/dom.js`, `js/ui/store.js`) is built. The views, the 3D renderer, the service worker and the build script are being written in milestones M2 through M5; those files are committed as unverified snapshots, and some of them (the Machine, Learn and Quiz views and `scene3d.js`) do not exist yet.
+The application (`index.html`, `css/`, `js/app.js`, `js/ui/`, `manifest.webmanifest`, `sw.js`, `icons/`) and the build script (`tools/build.js`) are complete as of 2026-12-01. `node tools/build.js` writes `dist/local/`, `dist/artifact/`, `SHA256SUMS` and `dist/rsa-block-lab-v3.0.0.zip`; `dist/` is not committed.
 
 ---
 
