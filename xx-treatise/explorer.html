@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>z^z = 10^y root explorer</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #ffffff; --panel: #f8f9fa; --ink: #191919; --ink2: #5f6368; --rule: #dadce0;
+    --accent: #1a73e8; --root: #ffffff; --rootring: #191919;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --bg: #191919; --panel: #232425; --ink: #efefef; --ink2: #9c9c9c;
+            --rule: #3c4043; --accent: #8ab4f8; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink);
+               font: 14px/1.45 "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  header { padding: 10px 16px 4px; }
+  h1 { font-size: 17px; margin: 0; }
+  header p { margin: 2px 0 0; color: var(--ink2); font-size: 12.5px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 12px; padding: 8px 16px 16px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  #stage { position: relative; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden;
+           height: min(72vh, 720px); min-height: 340px; touch-action: none; cursor: grab; background: #000; }
+  #stage.dragging { cursor: grabbing; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #readout { position: absolute; left: 8px; bottom: 8px; background: rgba(255,255,255,.92); color: #191919;
+             padding: 4px 8px; border-radius: 4px; font: 12px/1.35 Consolas, "DejaVu Sans Mono", monospace;
+             pointer-events: none; white-space: pre; }
+  #zoombtns { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 4px; }
+  #zoombtns button { width: 34px; height: 34px; font-size: 18px; }
+  aside { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px;
+          display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  label { display: block; font-weight: 600; font-size: 12.5px; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
+  input[type=number] { width: 84px; padding: 3px 5px; font: inherit; background: var(--bg); color: var(--ink);
+                       border: 1px solid var(--rule); border-radius: 4px; }
+  button { font: inherit; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 4px;
+           background: var(--bg); color: var(--ink); cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .checks label { font-weight: 400; display: flex; gap: 6px; align-items: center; }
+  .note { color: var(--ink2); font-size: 12px; margin: 0; }
+  #tablewrap { overflow: auto; max-height: 46vh; border: 1px solid var(--rule); border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; font: 12px/1.3 Consolas, "DejaVu Sans Mono", monospace; }
+  th, td { padding: 3px 6px; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  th { position: sticky; top: 0; background: var(--panel); font-family: "Segoe UI", Arial, sans-serif; }
+  tr.neg td:nth-child(2) { font-weight: 700; }
+  tr.sel { background: rgba(26,115,232,.16); }
+  tbody tr { cursor: pointer; }
+  .summary { font: 12.5px/1.4 Consolas, "DejaVu Sans Mono", monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Roots of z<sup>z</sup> = 10<sup>y</sup> on the complex plane</h1>
+  <p>z<sub>k</sub> = exp(W<sub>k</sub>(y ln 10)), with W<sub>k</sub> computed by Halley's method. Drag to pan; scroll, pinch or use +/− to zoom; tap a dot or a table row to select a root.</p>
+</header>
+<main>
+  <div id="stage" aria-label="Complex plane">
+    <canvas id="bg"></canvas>
+    <canvas id="fg"></canvas>
+    <div id="readout">z = …</div>
+    <div id="zoombtns">
+      <button id="zin" title="Zoom in" aria-label="Zoom in">+</button>
+      <button id="zout" title="Zoom out" aria-label="Zoom out">−</button>
+      <button id="zreset" title="Reset view" aria-label="Reset view">⟲</button>
+    </div>
+  </div>
+  <aside>
+    <div>
+      <label for="ys">Target exponent y (z<sup>z</sup> = 10<sup>y</sup>)</label>
+      <div class="row">
+        <input id="ys" type="range" min="1" max="100" step="0.01" value="18">
+        <input id="yn" type="number" min="1" max="100" step="0.01" value="18" aria-label="y value">
+      </div>
+    </div>
+    <div>
+      <label for="ns">Colour sheet n of z<sup>z</sup> = exp(z (Ln z + 2πin))</label>
+      <div class="row">
+        <input id="ns" type="range" min="-15" max="15" step="1" value="0">
+        <output id="nv">n = 0</output>
+      </div>
+      <p class="note">On sheet n = k the root z<sub>k</sub> lands on the white |z<sup>z</sup>| = 10<sup>y</sup> contour. On the principal sheet (n = 0) only z<sub>0</sub> does.</p>
+    </div>
+    <div class="checks">
+      <label><input id="cDomain" type="checkbox" checked> <span>Domain colouring (hue = arg, bands = decades of |z<sup>z</sup>|)</span></label>
+      <label><input id="cContour" type="checkbox" checked> <span>|z<sup>z</sup>| = 10<sup>y</sup> contour on the coloured sheet</span></label>
+      <label><input id="cCut" type="checkbox" checked> <span>Branch cut Re(z) ≤ 0</span></label>
+      <label><input id="cChain" type="checkbox" checked> <span>Join consecutive k</span></label>
+      <label><input id="cLabels" type="checkbox" checked> <span>k labels</span></label>
+    </div>
+    <div class="summary" id="summary"></div>
+    <div id="tablewrap">
+      <table>
+        <thead><tr><th>k</th><th>Re z<sub>k</sub></th><th>Im z<sub>k</sub></th><th>|z<sub>k</sub>|</th><th>resid.</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="note">Bold Re = negative. "resid." is |w e<sup>w</sup> − c| / c for the computed W<sub>k</sub>. Root z<sub>k</sub> solves z<sup>z</sup> = 10<sup>y</sup> on sheet n = k. Conjugate twins: z<sub>−k</sub> = conj(z<sub>k</sub>).</p>
+  </aside>
+</main>
+<script>
+"use strict";
+// ---------------------------------------------------------------- complex helpers
+const TAU = 2 * Math.PI, LN10 = Math.LN10;
+const cadd = (a, b) => [a[0] + b[0], a[1] + b[1]];
+const csub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+const cdiv = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };
+const cexp = a => { const m = Math.exp(a[0]); return [m * Math.cos(a[1]), m * Math.sin(a[1])]; };
+const clog = a => [Math.log(Math.hypot(a[0], a[1])), Math.atan2(a[1], a[0])];
+const cabs = a => Math.hypot(a[0], a[1]);
+
+/** Lambert W, branch k, for complex z (Halley's method). Returns {w, iters, resid}. */
+function lambertW(z, k) {
+  let w;
+  const L1 = cadd(clog(z), [0, TAU * k]);
+  if (k === 0 && cabs(z) < 3) {
+    w = clog(cadd([1, 0], z));                       // W0(z) ~ ln(1+z) near the origin
+  } else {
+    const L2 = clog(L1);                              // asymptotic: L1 - L2 + L2/L1
+    w = cadd(csub(L1, L2), cdiv(L2, L1));
+  }
+  let iters = 0;
+  for (; iters < 60; iters++) {
+    const ew = cexp(w);
+    const f = csub(cmul(w, ew), z);
+    const wp1 = cadd(w, [1, 0]);
+    const denom = csub(cmul(ew, wp1), cdiv(cmul(cadd(w, [2, 0]), f), cmul([2, 0], wp1)));
+    const dw = cdiv(f, denom);
+    w = csub(w, dw);
+    if (cabs(dw) <= 1e-15 * (1 + cabs(w))) { iters++; break; }
+  }
+  const resid = cabs(csub(cmul(w, cexp(w)), z)) / cabs(z);
+  return { w, iters, resid };
+}
+
+/** Roots z_k = exp(W_k(y ln 10)) for k = -K..K. */
+function rootsFor(y, K = 15) {
+  const c = [y * LN10, 0], out = [];
+  for (let k = -K; k <= K; k++) {
+    const { w, iters, resid } = lambertW(c, k);
+    out.push({ k, w, z: cexp(w), iters, resid });
+  }
+  return out;
+}
+window.lambertW = lambertW;          // exposed for tests
+window.rootsFor = rootsFor;
+
+// ---------------------------------------------------------------- state
+const DEFAULT_VIEW = { cx: 6.5, cy: 0, span: 23 };   // Re in [-5, 18] when the stage is wide
+const st = { y: 18, n: 0, view: { ...DEFAULT_VIEW }, roots: [], sel: 0,
+             domain: true, contour: true, cut: true, chain: true, labels: true };
+const $ = id => document.getElementById(id);
+const stage = $("stage"), bg = $("bg"), fg = $("fg");
+const bgx = bg.getContext("2d"), fgx = fg.getContext("2d");
+let W = 0, H = 0, DPR = 1;
+
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const r = stage.getBoundingClientRect();
+  W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+  for (const c of [bg, fg]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
+  scheduleBg(true); drawFg();
+}
+// world <-> screen (CSS px); span = width of view in Re units, aspect 1:1
+const scale = () => W / st.view.span;
+const toScreen = (re, im) => [W / 2 + (re - st.view.cx) * scale(), H / 2 - (im - st.view.cy) * scale()];
+const toWorld = (sx, sy) => [st.view.cx + (sx - W / 2) / scale(), st.view.cy - (sy - H / 2) / scale()];
+
+// ---------------------------------------------------------------- background (domain colouring)
+function hsv2rgb(h, s, v) {
+  const i = Math.floor(h * 6), f = h * 6 - i, p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s);
+  switch (i % 6) {
+    case 0: return [v, t, p]; case 1: return [q, v, p]; case 2: return [p, v, t];
+    case 3: return [p, q, v]; case 4: return [t, p, v]; default: return [v, p, q];
+  }
+}
+let bgTimer = 0, bgPending = false;
+function scheduleBg(full) {
+  if (!full) { renderBg(0.34); clearTimeout(bgTimer); bgTimer = setTimeout(() => renderBg(1), 140); return; }
+  if (bgPending) return; bgPending = true;
+  requestAnimationFrame(() => { bgPending = false; renderBg(1); });
+}
+function renderBg(q) {
+  const pw = Math.max(1, Math.round(W * DPR * q)), ph = Math.max(1, Math.round(H * DPR * q));
+  if (!st.domain) { bgx.fillStyle = "#ffffff"; bgx.fillRect(0, 0, bg.width, bg.height); return; }
+  const img = new ImageData(pw, ph), d = img.data;
+  const sc = scale() * pw / W, n = st.n, y = st.y;
+  const px = 1 / sc;                                   // world units per sample
+  for (let j = 0; j < ph; j++) {
+    const im = st.view.cy - (j + 0.5 - ph / 2) / sc;
+    for (let i = 0; i < pw; i++) {
+      const re = st.view.cx + (i + 0.5 - pw / 2) / sc;
+      const r = Math.hypot(re, im);
+      let wr, wi, gmag;
+      if (r === 0) { wr = 0; wi = 0; gmag = 1e9; }
+      else {
+        const lr = Math.log(r), la = Math.atan2(im, re) + TAU * n;   // log on sheet n
+        wr = re * lr - im * la; wi = re * la + im * lr;               // w = z log z
+        gmag = Math.hypot(lr + 1, la) / LN10;                         // |d log10|f| / dz| (approx.)
+      }
+      const l10 = wr / LN10;                                           // log10 |z^z|
+      let h = (wi / TAU) % 1; if (h < 0) h += 1;
+      let v = 0.86 + 0.14 * Math.sin(TAU * l10);
+      let s = 0.62;
+      if (st.contour && Math.abs(l10 - y) < 1.1 * gmag * px) { v = 1; s = 0; }
+      const [R, G, B] = hsv2rgb(h, s, v);
+      const o = 4 * (j * pw + i);
+      d[o] = R * 255; d[o + 1] = G * 255; d[o + 2] = B * 255; d[o + 3] = 255;
+    }
+  }
+  if (q === 1) { bgx.putImageData(img, 0, 0); return; }
+  const tmp = renderBg.tmp || (renderBg.tmp = document.createElement("canvas"));
+  tmp.width = pw; tmp.height = ph; tmp.getContext("2d").putImageData(img, 0, 0);
+  bgx.imageSmoothingEnabled = true; bgx.drawImage(tmp, 0, 0, bg.width, bg.height);
+}
+
+// ---------------------------------------------------------------- foreground (roots, cut, labels)
+function drawFg() {
+  const g = fgx; g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, W, H);
+  // axes
+  g.lineWidth = 1; g.strokeStyle = st.domain ? "rgba(0,0,0,.35)" : "rgba(0,0,0,.25)";
+  const [ox, oy] = toScreen(0, 0);
+  g.beginPath(); g.moveTo(0, oy); g.lineTo(W, oy); g.moveTo(ox, 0); g.lineTo(ox, H); g.stroke();
+  if (st.cut) {
+    g.save(); g.lineWidth = 5; g.strokeStyle = "#fff"; g.beginPath(); g.moveTo(Math.min(ox, W), oy); g.lineTo(0, oy); g.stroke();
+    g.lineWidth = 2.5; g.strokeStyle = "#191919"; g.setLineDash([8, 6]); g.stroke(); g.restore();
+  }
+  const R = st.roots;
+  if (st.chain) {
+    for (const sgn of [1, -1]) {
+      g.beginPath();
+      for (let k = 0; k <= 15; k++) { const p = R[15 + sgn * k].z, [sx, sy] = toScreen(p[0], p[1]); k ? g.lineTo(sx, sy) : g.moveTo(sx, sy); }
+      g.lineWidth = 3; g.strokeStyle = "rgba(255,255,255,.85)"; g.stroke();
+      g.lineWidth = 1.2; g.strokeStyle = "#191919"; g.setLineDash([4, 3]); g.stroke(); g.setLineDash([]);
+    }
+  }
+  g.font = "12px Segoe UI, Arial, sans-serif"; g.textBaseline = "middle";
+  let lastLab = [];
+  for (const r of R) {
+    const [sx, sy] = toScreen(r.z[0], r.z[1]);
+    if (sx < -20 || sy < -20 || sx > W + 20 || sy > H + 20) continue;
+    const sel = r.k === st.sel;
+    g.beginPath(); g.arc(sx, sy, sel ? 7.5 : 5.5, 0, TAU);
+    g.fillStyle = r.z[0] < 0 ? "#191919" : "#ffffff"; g.fill();
+    g.lineWidth = sel ? 3 : 1.6; g.strokeStyle = sel ? "#1a73e8" : "#191919"; g.stroke();
+    if (st.labels || sel) {
+      // skip a label that would overlap one already drawn
+      if (!sel && lastLab.some(([lx, ly]) => Math.abs(lx - sx) < 30 && Math.abs(ly - sy) < 14)) continue;
+      const t = "k=" + r.k, tw = g.measureText(t).width;
+      g.fillStyle = "rgba(255,255,255,.9)"; g.fillRect(sx + 8, sy - 8, tw + 6, 16);
+      g.fillStyle = "#191919"; g.fillText(t, sx + 11, sy);
+      lastLab.push([sx, sy]);
+    }
+  }
+}
+
+// ---------------------------------------------------------------- table + summary
+const fmt = (v, d = 6) => (v < 0 || Object.is(v, -0) ? "−" : " ") + Math.abs(v).toFixed(d);
+function updateTable() {
+  const rows = st.roots.map(r => {
+    const mod = cabs(r.z);
+    return `<tr data-k="${r.k}" class="${r.z[0] < 0 ? "neg" : ""}${r.k === st.sel ? " sel" : ""}">` +
+      `<td>${r.k}</td><td>${fmt(r.z[0])}</td><td>${fmt(r.z[1])}</td><td>${mod.toFixed(6)}</td>` +
+      `<td>${r.resid.toExponential(0)}</td></tr>`;
+  });
+  $("tbody").innerHTML = rows.join("");
+  const firstNeg = st.roots.find(r => r.k > 0 && r.z[0] < 0);
+  const s = st.roots.find(r => r.k === st.sel);
+  const c = st.y * LN10;
+  $("summary").innerHTML =
+    `c = y ln 10 = ${c.toFixed(10)}<br>` +
+    `z<sub>0</sub> = ${st.roots[15].z[0].toFixed(10)}<br>` +
+    `selected k = ${s.k}: W = ${s.w[0].toFixed(8)} ${s.w[1] < 0 ? "−" : "+"} ${Math.abs(s.w[1]).toFixed(8)}i (${s.iters} Halley steps)<br>` +
+    `first k with Re z<sub>k</sub> &lt; 0: ${firstNeg ? "±" + firstNeg.k : "none for |k| ≤ 15"}`;
+}
+$("tbody").addEventListener("click", e => {
+  const tr = e.target.closest("tr"); if (!tr) return;
+  st.sel = +tr.dataset.k; updateTable(); drawFg();
+});
+
+// ---------------------------------------------------------------- controls
+function setY(v, from) {
+  v = Math.min(100, Math.max(1, +v || 18)); st.y = v;
+  if (from !== "s") $("ys").value = v; if (from !== "n") $("yn").value = v;
+  st.roots = rootsFor(v); updateTable(); drawFg(); scheduleBg(false);
+}
+$("ys").addEventListener("input", e => setY(e.target.value, "s"));
+$("yn").addEventListener("change", e => setY(e.target.value, "n"));
+$("ns").addEventListener("input", e => { st.n = +e.target.value; $("nv").textContent = "n = " + st.n; scheduleBg(false); });
+for (const [id, key] of [["cDomain", "domain"], ["cContour", "contour"], ["cCut", "cut"], ["cChain", "chain"], ["cLabels", "labels"]])
+  $(id).addEventListener("change", e => { st[key] = e.target.checked; drawFg(); scheduleBg(true); });
+
+function zoomAt(f, sx = W / 2, sy = H / 2) {
+  const [wx, wy] = toWorld(sx, sy);
+  st.view.span = Math.min(1e3, Math.max(1e-6, st.view.span * f));
+  const [nx, ny] = toWorld(sx, sy);
+  st.view.cx += wx - nx; st.view.cy += wy - ny;
+  drawFg(); scheduleBg(false);
+}
+$("zin").onclick = () => zoomAt(1 / 1.5);
+$("zout").onclick = () => zoomAt(1.5);
+$("zreset").onclick = () => { st.view = fitDefault(); drawFg(); scheduleBg(true); };
+function fitDefault() {                       // show Re [-5,18] x Im [-10,10] whatever the aspect
+  const span = Math.max(23, 20 * W / H);
+  return { cx: 6.5, cy: 0, span };
+}
+stage.addEventListener("wheel", e => {
+  e.preventDefault();
+  const r = stage.getBoundingClientRect();
+  zoomAt(Math.exp(e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top);
+}, { passive: false });
+
+// pointer pan + pinch
+const ptrs = new Map(); let pinch0 = null, moved = false;
+stage.addEventListener("pointerdown", e => {
+  if (e.target.closest("#zoombtns")) return;
+  stage.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); moved = false;
+  stage.classList.add("dragging");
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), span: st.view.span }; }
+});
+stage.addEventListener("pointermove", e => {
+  const r = stage.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
+  const [re, im] = toWorld(sx, sy);
+  readout(re, im);
+  if (!ptrs.has(e.pointerId)) return;
+  const prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 2 && pinch0) {
+    const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const mx = (a[0] + b[0]) / 2 - r.left, my = (a[1] + b[1]) / 2 - r.top;
+    zoomAt((pinch0.span * pinch0.d / d) / st.view.span, mx, my); moved = true; return;
+  }
+  const dx = e.clientX - prev[0], dy = e.clientY - prev[1];
+  if (Math.abs(dx) + Math.abs(dy) > 0) moved = true;
+  st.view.cx -= dx / scale(); st.view.cy += dy / scale();
+  drawFg(); scheduleBg(false);
+});
+function endPtr(e) {
+  const wasTap = ptrs.size === 1 && !moved;
+  ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = null;
+  if (!ptrs.size) stage.classList.remove("dragging");
+  if (wasTap) {                                // select nearest root within 18 px
+    const r = stage.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
+    let best = null, bd = 18;
+    for (const q of st.roots) { const [x, y] = toScreen(q.z[0], q.z[1]), d = Math.hypot(x - sx, y - sy); if (d < bd) { bd = d; best = q; } }
+    if (best) { st.sel = best.k; updateTable(); drawFg();
+      const tr = document.querySelector(`#tbody tr[data-k="${best.k}"]`); if (tr) tr.scrollIntoView({ block: "nearest" }); }
+  }
+}
+stage.addEventListener("pointerup", endPtr);
+stage.addEventListener("pointercancel", endPtr);
+
+function readout(re, im) {
+  const r = Math.hypot(re, im);
+  let txt = `z = ${re.toFixed(5)} ${im < 0 ? "−" : "+"} ${Math.abs(im).toFixed(5)}i`;
+  if (r > 0) {
+    const lr = Math.log(r), la = Math.atan2(im, re) + TAU * st.n;
+    const wr = re * lr - im * la, wi = re * la + im * lr;
+    let arg = ((wi + Math.PI) % TAU + TAU) % TAU - Math.PI;
+    txt += `\nsheet ${st.n}: |z^z| = 10^${(wr / LN10).toFixed(4)},  arg = ${arg.toFixed(4)}`;
+  }
+  $("readout").textContent = txt;
+}
+
+// ---------------------------------------------------------------- start
+window.addEventListener("resize", () => resize());
+const ro = new ResizeObserver(() => resize()); ro.observe(stage);
+const r0 = stage.getBoundingClientRect(); W = r0.width; H = r0.height;
+st.view = fitDefault();
+setY(18);
+resize();
+readout(15.2222570029, 0);
+</script>
+</body>
+</html>

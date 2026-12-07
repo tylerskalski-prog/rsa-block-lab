@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Making Sense of x^x: A Complete, Super-Simple Guide With Every
+Math Step</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  
+  <style>
+  :root { --ink:#191919; --ink2:#5f6368; --rule:#dadce0; --head:#e8f0fe; --accent:#1a73e8; }
+  html { font-size: 16px; }
+  body { max-width: 46rem; margin: 2rem auto; padding: 0 1.2rem; color: var(--ink);
+         font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; line-height: 1.55; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 1rem; }
+  h2 { font-size: 1.45rem; margin: 2.2rem 0 .6rem; border-bottom: 2px solid var(--rule); padding-bottom: .2rem; }
+  h3 { font-size: 1.12rem; margin: 1.6rem 0 .5rem; }
+  math { font-size: 1.06em; }
+  math[display="block"] { margin: .9rem 0; overflow-x: auto; overflow-y: hidden; padding: .1rem 0; }
+  p, li { hyphens: manual; }
+  sup { line-height: 0; }
+  figure { margin: 1.6rem 0; }
+  figure img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
+  figcaption { font-size: .88rem; color: var(--ink2); margin-top: .45rem; }
+  /* tables: never clip; long integers stay on one line and get the room they need */
+  .tablewrap { overflow-x: auto; margin: .8rem 0 1.4rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  th, td { border: 1px solid var(--rule); padding: .32rem .55rem; vertical-align: top; }
+  thead th { background: var(--head); text-align: left; font-weight: 600; }
+  td { font-variant-numeric: tabular-nums; }
+  .table-1 td:nth-child(2) { white-space: nowrap; font-family: Consolas, "DejaVu Sans Mono", monospace;
+                              font-size: .86rem; }
+  .table-1 td:nth-child(3), .table-1 td:nth-child(4) { white-space: nowrap; }
+  code { font-size: .88em; background: #f1f3f4; padding: 0 .2em; border-radius: 3px; }
+  @page { size: letter; margin: 0.75in; }
+  @media print {
+    html { font-size: 11pt; }
+    body { max-width: none; margin: 0; padding: 0; }
+    h2, h3 { break-after: avoid; }
+    figure, table, math[display="block"] { break-inside: avoid; }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; }
+    .tablewrap { overflow: visible; }
+    figure img { border: none; }
+  }
+  </style>
+</head>
+<body>
+<h1
+id="making-sense-of-xx-a-complete-super-simple-guide-with-every-math-step">Making
+Sense of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>x</mi></msup><annotation encoding="application/x-tex">x^x</annotation></semantics></math>:
+A Complete, Super-Simple Guide With Every Math Step</h1>
+<h2 id="overview-what-this-guide-is-all-about">Overview: What This Guide
+Is All About</h2>
+<p>Imagine taking a number and multiplying it by itself that exact same
+number of times. For example,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mn>3</mn></msup><mo>=</mo><mn>3</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>27</mn></mrow><annotation encoding="application/x-tex">3^3 = 3 \times 3 \times 3 = 27</annotation></semantics></math>,
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>4</mn><mn>4</mn></msup><mo>=</mo><mn>4</mn><mo>×</mo><mn>4</mn><mo>×</mo><mn>4</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">4^4 = 4 \times 4 \times 4 \times 4 = 256</annotation></semantics></math>.
+In math, we write this rule as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">f(x) = x^x</annotation></semantics></math>.
+Because both the bottom number (the <strong>base</strong>) and the top
+number (the <strong>exponent</strong>) grow at the same time, the
+answers blow up to mind-boggling sizes almost right away. They grow far
+faster than normal powers like
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>x</mi></msup><annotation encoding="application/x-tex">2^x</annotation></semantics></math>,
+and even faster than factorials like
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">x!</annotation></semantics></math>.</p>
+<p>A number like
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>17</mn><mn>17</mn></msup><annotation encoding="application/x-tex">17^{17}</annotation></semantics></math>
+has 21 digits, far too many to picture. The easiest trick is to rewrite
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>x</mi></msup><annotation encoding="application/x-tex">x^x</annotation></semantics></math>
+as a simple power of 10, written as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>x</mi></msup><mo>=</mo><msup><mn>10</mn><mi>y</mi></msup></mrow><annotation encoding="application/x-tex">x^x = 10^y</annotation></semantics></math>.
+In this setup the number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+is just a “zero-counter”: it tells you roughly how many zeros follow the
+1.</p>
+<p>This guide explains every piece of the math in everyday words while
+keeping every math symbol and proving every step from scratch. We
+will:</p>
+<ol type="1">
+<li>work backward from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>x</mi></msup><mo>=</mo><msup><mn>10</mn><mi>y</mi></msup></mrow><annotation encoding="application/x-tex">x^x = 10^y</annotation></semantics></math>
+using a special “undo button” called the Lambert
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+function;</li>
+<li>use basic speed math (calculus) to prove why a simple halfway guess
+nails big jumps like
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>17</mn><mn>17</mn></msup><mo>≈</mo><msup><mn>10</mn><mn>20.92</mn></msup></mrow><annotation encoding="application/x-tex">17^{17} \approx 10^{20.92}</annotation></semantics></math>;</li>
+<li>see how these exact numbers set hard limits in real computers,
+physics and disease modelling;</li>
+<li>step onto a flat 2D map of complex numbers, where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi>z</mi></msup><mo>=</mo><msup><mn>10</mn><mi>y</mi></msup></mrow><annotation encoding="application/x-tex">z^z = 10^y</annotation></semantics></math>
+splits into infinitely many answers; and</li>
+<li>climb to the highest levels of modern math: continuous power towers
+(tetration) and the symbolic algebra of infinities (transseries).</li>
+</ol>
+<h2
+id="i.-working-backward-solving-xx-10y-with-the-lambert-w-function">I.
+Working Backward: Solving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>x</mi></msup><mo>=</mo><msup><mn>10</mn><mi>y</mi></msup></mrow><annotation encoding="application/x-tex">x^x = 10^y</annotation></semantics></math>
+With the Lambert
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+Function</h2>
+<p>In a normal power formula like
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>b</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">g(x) = b^x</annotation></semantics></math>
+(for example,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>x</mi></msup><annotation encoding="application/x-tex">2^x</annotation></semantics></math>),
+the bottom number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+stays frozen while only the top exponent
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+climbs. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">f(x) = x^x</annotation></semantics></math>,
+the bottom and the top climb together, creating a double-powered
+explosion. To measure how many digits these giant answers have, we set
+our self-power equal to a power of 10:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>x</mi></msup><mo>=</mo><msup><mn>10</mn><mi>y</mi></msup></mrow><annotation encoding="application/x-tex">x^x = 10^y</annotation></semantics></math></p>
+<p>If you already know
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+(for any positive number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x &gt; 0</annotation></semantics></math>),
+finding the zero-counter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+is easy: take the base-10 logarithm
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>log</mo><mn>10</mn></msub><annotation encoding="application/x-tex">\log_{10}</annotation></semantics></math>,
+which asks “10 to what power gives this number?”) of both sides. Using
+the logarithm rule that pulls an upstairs exponent down to the ground
+floor,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>a</mi><mi>b</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>b</mi><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log_{10}(a^b) = b\log_{10}(a)</annotation></semantics></math>,
+we get</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">y(x) = x\log_{10}(x).</annotation></semantics></math></p>
+<p>Working in reverse, starting with a target size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+(say, 18 zeros) and solving for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+is where high-school algebra hits a brick wall. No combination of square
+roots, fractions or ordinary logarithms can untangle an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+that sits downstairs and upstairs at the same time. To crack it open, we
+first apply the natural logarithm
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ln</mo><annotation encoding="application/x-tex">\ln</annotation></semantics></math>,
+the logarithm based on nature’s growth number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>≈</mo><mn>2.7182818</mn></mrow><annotation encoding="application/x-tex">e \approx 2.7182818</annotation></semantics></math>)
+to both sides and pull both exponents down in front:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mi>x</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>10</mn><mi>y</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.278em"></mspace><mo>⇒</mo><mspace width="0.278em"></mspace><mi>x</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>y</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln(x^x) = \ln(10^y) \;\Longrightarrow\; x\ln(x) = y\ln(10)</annotation></semantics></math></p>
+<p>Next, a clever disguise. Because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>⋅</mo><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">e^{(\cdot)}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ln</mo><annotation encoding="application/x-tex">\ln</annotation></semantics></math>
+undo each other (like multiplying by 2 and dividing by 2), any positive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+can be rewritten as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><annotation encoding="application/x-tex">e^{\ln(x)}</annotation></semantics></math>
+without changing its value. Swapping the first
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><annotation encoding="application/x-tex">e^{\ln(x)}</annotation></semantics></math>
+puts the left side into a matching twin pattern, where the same chunk,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln(x)</annotation></semantics></math>,
+sits both on the ground floor and up in the exponent:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><msup><mi>e</mi><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>=</mo><mi>y</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln(x)\cdot e^{\ln(x)} = y\ln(10)</annotation></semantics></math></p>
+<p>Mathematicians invented a dedicated tool for exactly the twin pattern
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><msup><mi>e</mi><mi>w</mi></msup><mo>=</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">w e^{w} = z</annotation></semantics></math>.
+It is called the <strong>Lambert
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+function</strong>, and it is the reverse button for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>w</mi><msup><mi>e</mi><mi>w</mi></msup></mrow><annotation encoding="application/x-tex">h(w) = w e^{w}</annotation></semantics></math>:
+whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><msup><mi>e</mi><mi>w</mi></msup><mo>=</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">w e^{w} = z</annotation></semantics></math>,
+pressing the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+button gives back
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w = W(z)</annotation></semantics></math>.
+Sticking to ordinary positive numbers for now, we use the main real
+branch of this tool, written
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mn>0</mn></msub><annotation encoding="application/x-tex">W_0</annotation></semantics></math>
+(defined for every real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≥</mo><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">z \ge -e^{-1}</annotation></semantics></math>),
+on both sides. Like a key in a padlock,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mn>0</mn></msub><annotation encoding="application/x-tex">W_0</annotation></semantics></math>
+strips away the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><annotation encoding="application/x-tex">e^{\ln(x)}</annotation></semantics></math>
+wrapper and leaves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln(x)</annotation></semantics></math>
+alone:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>W</mi><mn>0</mn></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>y</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(x) = W_0\big(y\ln(10)\big)</annotation></semantics></math></p>
+<p>To get
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+by itself, raise
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+to the power of both sides. We can also write the same answer as a
+fraction: dividing both sides of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>=</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">W(z)\,e^{W(z)} = z</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W(z)</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>=</mo><mfrac displaystyle="true"><mi>z</mi><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">e^{W(z)} = \dfrac{z}{W(z)}</annotation></semantics></math>.
+Together:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msup><mi>e</mi><mrow><msub><mi>W</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>ln</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>=</mo><mfrac><mrow><mi>y</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>W</mi><mn>0</mn></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>y</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">x = e^{W_0(y\ln 10)} = \frac{y\ln(10)}{W_0\big(y\ln(10)\big)}</annotation></semantics></math></p>
+<p>Let us run a real number through this formula with our main example,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>x</mi></msup><mo>=</mo><msup><mn>10</mn><mn>18</mn></msup></mrow><annotation encoding="application/x-tex">x^x = 10^{18}</annotation></semantics></math>
+(a 1 followed by 18 zeros, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">y = 18</annotation></semantics></math>):</p>
+<ul>
+<li>The input is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>18</mn><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>18</mn><mo>×</mo><mn>2.302585</mn><mo>≈</mo><mn>41.446532</mn></mrow><annotation encoding="application/x-tex">z = 18\ln(10) \approx 18 \times 2.302585 \approx 41.446532</annotation></semantics></math>.</li>
+<li>The Lambert
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+button gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>41.446532</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>2.722759</mn></mrow><annotation encoding="application/x-tex">W_0(41.446532) \approx 2.722759</annotation></semantics></math>.</li>
+<li>Raising
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+to that power gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msup><mi>e</mi><mn>2.722759</mn></msup><mo>≈</mo><mn>15.222257</mn></mrow><annotation encoding="application/x-tex">x = e^{2.722759} \approx 15.222257</annotation></semantics></math>.</li>
+</ul>
+<p>Checking the whole numbers on either side of 15.22 confirms it:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>15</mn><mn>15</mn></msup><mo>≈</mo><mn>4.3789</mn><mo>×</mo><msup><mn>10</mn><mn>17</mn></msup></mrow><annotation encoding="application/x-tex">15^{15} \approx 4.3789 \times 10^{17}</annotation></semantics></math>
+(just under 18 zeros), while
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>16</mn><mn>16</mn></msup><mo>≈</mo><mn>1.8447</mn><mo>×</mo><msup><mn>10</mn><mn>19</mn></msup></mrow><annotation encoding="application/x-tex">16^{16} \approx 1.8447 \times 10^{19}</annotation></semantics></math>
+(already more than ten times bigger than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>18</mn></msup><annotation encoding="application/x-tex">10^{18}</annotation></semantics></math>).</p>
+<h3 id="reference-table-1-whole-number-values-of-xx-x-1-to-17">Reference
+Table 1: Whole-Number Values of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>x</mi></msup><annotation encoding="application/x-tex">x^x</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x = 1</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>17</mn><annotation encoding="application/x-tex">17</annotation></semantics></math>)</h3>
+<div class="table-1">
+<div class="tablewrap"><table>
+<colgroup>
+<col style="width: 4%" />
+<col style="width: 46%" />
+<col style="width: 30%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></th>
+<th style="text-align: right;">Exact value of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>x</mi></msup><annotation encoding="application/x-tex">x^x</annotation></semantics></math></th>
+<th style="text-align: right;">Scientific notation</th>
+<th style="text-align: right;">Zero-counter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y = x\log_{10}(x)</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.0000</mn><mo>×</mo><msup><mn>10</mn><mn>0</mn></msup></mrow><annotation encoding="application/x-tex">1.0000 \times 10^{0}</annotation></semantics></math></td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.0000</mn><mo>×</mo><msup><mn>10</mn><mn>0</mn></msup></mrow><annotation encoding="application/x-tex">4.0000 \times 10^{0}</annotation></semantics></math></td>
+<td style="text-align: right;">0.6021</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">27</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.7000</mn><mo>×</mo><msup><mn>10</mn><mn>1</mn></msup></mrow><annotation encoding="application/x-tex">2.7000 \times 10^{1}</annotation></semantics></math></td>
+<td style="text-align: right;">1.4314</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">256</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.5600</mn><mo>×</mo><msup><mn>10</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2.5600 \times 10^{2}</annotation></semantics></math></td>
+<td style="text-align: right;">2.4082</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3,125</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.1250</mn><mo>×</mo><msup><mn>10</mn><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">3.1250 \times 10^{3}</annotation></semantics></math></td>
+<td style="text-align: right;">3.4949</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">46,656</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.6656</mn><mo>×</mo><msup><mn>10</mn><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">4.6656 \times 10^{4}</annotation></semantics></math></td>
+<td style="text-align: right;">4.6689</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">823,543</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.2354</mn><mo>×</mo><msup><mn>10</mn><mn>5</mn></msup></mrow><annotation encoding="application/x-tex">8.2354 \times 10^{5}</annotation></semantics></math></td>
+<td style="text-align: right;">5.9157</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">16,777,216</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.6777</mn><mo>×</mo><msup><mn>10</mn><mn>7</mn></msup></mrow><annotation encoding="application/x-tex">1.6777 \times 10^{7}</annotation></semantics></math></td>
+<td style="text-align: right;">7.2247</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">387,420,489</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.8742</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">3.8742 \times 10^{8}</annotation></semantics></math></td>
+<td style="text-align: right;">8.5882</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10,000,000,000</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.0000</mn><mo>×</mo><msup><mn>10</mn><mn>10</mn></msup></mrow><annotation encoding="application/x-tex">1.0000 \times 10^{10}</annotation></semantics></math></td>
+<td style="text-align: right;">10.0000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">285,311,670,611</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.8531</mn><mo>×</mo><msup><mn>10</mn><mn>11</mn></msup></mrow><annotation encoding="application/x-tex">2.8531 \times 10^{11}</annotation></semantics></math></td>
+<td style="text-align: right;">11.4553</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">8,916,100,448,256</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.9161</mn><mo>×</mo><msup><mn>10</mn><mn>12</mn></msup></mrow><annotation encoding="application/x-tex">8.9161 \times 10^{12}</annotation></semantics></math></td>
+<td style="text-align: right;">12.9502</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">302,875,106,592,253</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.0288</mn><mo>×</mo><msup><mn>10</mn><mn>14</mn></msup></mrow><annotation encoding="application/x-tex">3.0288 \times 10^{14}</annotation></semantics></math></td>
+<td style="text-align: right;">14.4813</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">11,112,006,825,558,016</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.1112</mn><mo>×</mo><msup><mn>10</mn><mn>16</mn></msup></mrow><annotation encoding="application/x-tex">1.1112 \times 10^{16}</annotation></semantics></math></td>
+<td style="text-align: right;">16.0458</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">437,893,890,380,859,375</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.3789</mn><mo>×</mo><msup><mn>10</mn><mn>17</mn></msup></mrow><annotation encoding="application/x-tex">4.3789 \times 10^{17}</annotation></semantics></math></td>
+<td style="text-align: right;">17.6414</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">18,446,744,073,709,551,616</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.8447</mn><mo>×</mo><msup><mn>10</mn><mn>19</mn></msup></mrow><annotation encoding="application/x-tex">1.8447 \times 10^{19}</annotation></semantics></math></td>
+<td style="text-align: right;">19.2659</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">827,240,261,886,336,764,177</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.2724</mn><mo>×</mo><msup><mn>10</mn><mn>20</mn></msup></mrow><annotation encoding="application/x-tex">8.2724 \times 10^{20}</annotation></semantics></math></td>
+<td style="text-align: right;">20.9176</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h2
+id="ii.-how-fast-digits-pile-up-speed-math-calculus-and-halfway-shortcuts">II.
+How Fast Digits Pile Up: Speed Math (Calculus) and Halfway
+Shortcuts</h2>
+<p>Even though
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>x</mi></msup><annotation encoding="application/x-tex">x^x</annotation></semantics></math>
+balloons out of control, its zero-counter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y(x) = x\log_{10}(x)</annotation></semantics></math>
+moves like a smooth and steady speedometer. To find exactly how many new
+digits you tack on each time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+steps up by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>,
+we take the <strong>first derivative</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{dy}{dx}</annotation></semantics></math>,
+which is calculus language for reading the speedometer at any moment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
+<p>First, rewrite
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log_{10}(x)</annotation></semantics></math>
+with natural logarithms using the standard swap rule
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">\log_{10}(x) = \frac{\ln(x)}{\ln(10)}</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y(x)</annotation></semantics></math>
+multiplies two changing pieces,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><annotation encoding="application/x-tex">\frac{\ln(x)}{\ln(10)}</annotation></semantics></math>,
+we use the <strong>product rule</strong> (speed of the first piece times
+the second, plus the first piece times the speed of the second),
+remembering that the speed of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+is 1 and the speed of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln(x)</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mi>x</mi></mfrac><annotation encoding="application/x-tex">\frac{1}{x}</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>⋅</mo><mfrac><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mfrac><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>+</mo><mi>x</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mrow><mi>x</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{dy}{dx} = \frac{d}{dx}\left(x\cdot\frac{\ln(x)}{\ln(10)}\right) = (1)\cdot\frac{\ln(x)}{\ln(10)} + x\cdot\left(\frac{1}{x\ln(10)}\right)</annotation></semantics></math></p>
+<p>In the second chunk the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+on top and the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+on the bottom cancel, leaving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><annotation encoding="application/x-tex">\frac{1}{\ln(10)}</annotation></semantics></math>.
+Using the swap rule backward,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><annotation encoding="application/x-tex">\frac{1}{\ln(10)}</annotation></semantics></math>
+is simply
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log_{10}(e)</annotation></semantics></math>,
+and adding two logarithms multiplies their insides:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log_{10}(x) + \log_{10}(e) = \log_{10}(ex)</annotation></semantics></math>.
+Everything simplifies into a clean speedometer formula:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac><mn>1</mn><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>0.434294</mn></mrow><annotation encoding="application/x-tex">\frac{dy}{dx} = \log_{10}(x) + \frac{1}{\ln(10)} = \log_{10}(ex) \approx \log_{10}(x) + 0.434294</annotation></semantics></math></p>
+<figure>
+<img src="assets/figure_1_growth_and_speed.png"
+alt="Figure 1. Top: the zero-counter y(x) = x\log_{10}(x) for 1 \le x \le 18, with three landmarks: (10,\ 10.00), the root of x^x = 10^{18} at (15.2223,\ 18.00), and the 64-bit ceiling 16^{16} = 2^{64} at (16,\ 19.2659). Bottom: the digit speed \frac{dy}{dx} = \log_{10}(ex) on the same x-axis." />
+<figcaption aria-hidden="true"><strong>Figure 1.</strong> Top: the
+zero-counter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y(x) = x\log_{10}(x)</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">1 \le x \le 18</annotation></semantics></math>,
+with three landmarks:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>10.00</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(10,\ 10.00)</annotation></semantics></math>,
+the root of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>x</mi></msup><mo>=</mo><msup><mn>10</mn><mn>18</mn></msup></mrow><annotation encoding="application/x-tex">x^x = 10^{18}</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>15.2223</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>18.00</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(15.2223,\ 18.00)</annotation></semantics></math>,
+and the 64-bit ceiling
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>16</mn><mn>16</mn></msup><mo>=</mo><msup><mn>2</mn><mn>64</mn></msup></mrow><annotation encoding="application/x-tex">16^{16} = 2^{64}</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>19.2659</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(16,\ 19.2659)</annotation></semantics></math>.
+Bottom: the digit speed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{dy}{dx} = \log_{10}(ex)</annotation></semantics></math>
+on the same
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>-axis.</figcaption>
+</figure>
+<p>This speedometer formula explains three big things about how
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>x</mi></msup><annotation encoding="application/x-tex">x^x</annotation></semantics></math>
+behaves.</p>
+<ol type="1">
+<li><strong>The speed keeps rising, slowly.</strong> An ordinary power
+of ten like
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mi>x</mi></msup><annotation encoding="application/x-tex">10^x</annotation></semantics></math>
+adds a flat 1 new digit per step
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\frac{dy}{dx} = 1</annotation></semantics></math>).
+The digit speed of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>x</mi></msup><annotation encoding="application/x-tex">x^x</annotation></semantics></math>
+picks up pace: every time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+gets 10 times bigger,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log_{10}(x)</annotation></semantics></math>
+goes up by 1, so you gain one extra digit per step (about 1.434 digits
+per step at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">x = 10</annotation></semantics></math>,
+2.434 at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">x = 100</annotation></semantics></math>
+and 3.434 at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">x = 1000</annotation></semantics></math>).</li>
+<li><strong>Each step multiplies by about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>⋅</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">e\cdot x</annotation></semantics></math>.</strong>
+Adding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log_{10}(ex)</annotation></semantics></math>
+to the zero-counter is the same as multiplying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>x</mi></msup><annotation encoding="application/x-tex">x^x</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>⋅</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">e\cdot x</annotation></semantics></math>.
+Checking what happens as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+gets huge:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mi>∞</mi></mrow></munder><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></msup><mrow><msup><mi>x</mi><mi>x</mi></msup><mo>⋅</mo><mi>x</mi></mrow></mfrac><mo>=</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mi>∞</mi></mrow></munder><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi></msup><mo>⋅</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mi>x</mi></mfrac><mo>=</mo><mi>e</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to\infty}\frac{(x+1)^{x+1}}{x^x\cdot x} = \lim_{x\to\infty}\left(1+\frac{1}{x}\right)^{x}\cdot\frac{x+1}{x} = e.</annotation></semantics></math></li>
+<li><strong>The nudge for a 10× jump keeps shrinking.</strong> Because
+each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>
+step packs in more new digits than the last, the small nudge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>x</mi><mrow><mn>10</mn><mo>×</mo></mrow></msub><mo>≈</mo><mfrac><mn>1</mn><mrow><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta x_{10\times} \approx \frac{1}{\log_{10}(ex)}</annotation></semantics></math>
+needed to make the answer 10 times bigger gets narrower and
+narrower.</li>
+</ol>
+<h3
+id="reference-table-2-digit-speed-and-step-size-shrinking-across-scales">Reference
+Table 2: Digit Speed and Step-Size Shrinking Across Scales</h3>
+<div class="tablewrap"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></th>
+<th style="text-align: right;">Zero-counter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y = x\log_{10}(x)</annotation></semantics></math></th>
+<th style="text-align: right;">Digit speed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{dy}{dx} = \log_{10}(ex)</annotation></semantics></math></th>
+<th style="text-align: right;">Nudge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>x</mi><mrow><mn>10</mn><mo>×</mo></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta x_{10\times}</annotation></semantics></math>
+for a 10× jump</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">0.4343 digits / step</td>
+<td style="text-align: right;">2.3026</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10.0000</td>
+<td style="text-align: right;">1.4343 digits / step</td>
+<td style="text-align: right;">0.6972</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">17.6414</td>
+<td style="text-align: right;">1.6104 digits / step</td>
+<td style="text-align: right;">0.6210</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">19.2659</td>
+<td style="text-align: right;">1.6384 digits / step</td>
+<td style="text-align: right;">0.6103</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">200.0000</td>
+<td style="text-align: right;">2.4343 digits / step</td>
+<td style="text-align: right;">0.4108</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">3,000.0000</td>
+<td style="text-align: right;">3.4343 digits / step</td>
+<td style="text-align: right;">0.2912</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="why-a-halfway-straight-line-guess-works-so-well">Why a halfway
+straight-line guess works so well</h3>
+<p>Now we can prove why a simple straight-line guess explains why
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>17</mn><mn>17</mn></msup><annotation encoding="application/x-tex">17^{17}</annotation></semantics></math>
+lands between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>20</mn></msup><annotation encoding="application/x-tex">10^{20}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>21</mn></msup><annotation encoding="application/x-tex">10^{21}</annotation></semantics></math>.
+To check how sharply the curve bends (its acceleration), take the
+<strong>second derivative</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>y</mi></mrow><mrow><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><annotation encoding="application/x-tex">\frac{d^2y}{dx^2}</annotation></semantics></math>:
+the rate of change of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\ln(x)}{\ln(10)} + \frac{1}{\ln(10)}</annotation></semantics></math>.
+The second piece is a fixed number, so its rate of change is zero,
+leaving only the rate of change of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><annotation encoding="application/x-tex">\frac{\ln(x)}{\ln(10)}</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>y</mi></mrow><mrow><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mi>x</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>≈</mo><mfrac><mn>0.434294</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{d^2y}{dx^2} = \frac{1}{x\ln(10)} \approx \frac{0.434294}{x}</annotation></semantics></math></p>
+<p>Because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+sits in the bottom of the fraction, the bend flattens toward zero as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+grows, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y(x)</annotation></semantics></math>
+acts almost like a straight ruler over short stretches. In calculus, a
+<strong>Taylor series</strong> predicts a curve at a nearby spot
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>Δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x_0 + \Delta x</annotation></semantics></math>
+from its starting height, slope (first derivative) and bend (second
+derivative):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>Δ</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>y</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>Δ</mi><mi>x</mi><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mspace width="0.167em"></mspace><mi>y</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Δ</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>6</mn></mfrac><mspace width="0.167em"></mspace><mi>y</mi><mi>‴</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Δ</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo>+</mo><mi>⋯</mi></mrow><annotation encoding="application/x-tex">y(x_0+\Delta x) = y(x_0) + y&#39;(x_0)\,\Delta x + \tfrac{1}{2}\,y&#39;&#39;(x_0)\,(\Delta x)^2 + \tfrac{1}{6}\,y&#39;&#39;&#39;(x_0)\,(\Delta x)^3 + \cdots</annotation></semantics></math></p>
+<p>Now step evenly to both sides of a middle point, from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">x_0 - h</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">x_0 + h</annotation></semantics></math>,
+and subtract the two Taylor series. The height terms cancel, and so do
+the bend terms:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi>y</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>h</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\tfrac{1}{2}y&#39;&#39;(x_0)h^2</annotation></semantics></math>
+appears in both with the same sign. What survives is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>h</mi><mspace width="0.167em"></mspace><mi>y</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>3</mn></mfrac><mspace width="0.167em"></mspace><mi>y</mi><mi>‴</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mi>h</mi><mn>3</mn></msup><mo>+</mo><mi>⋯</mi></mrow><annotation encoding="application/x-tex">y(x_0+h) - y(x_0-h) = 2h\,y&#39;(x_0) + \tfrac{1}{3}\,y&#39;&#39;&#39;(x_0)\,h^3 + \cdots</annotation></semantics></math></p>
+<p>so reading the speedometer at the exact midpoint removes the whole
+bend error, and only the much smaller third-derivative term is left.
+(The curve bends upward, so it sits slightly <em>above</em> the midpoint
+tangent line on <em>both</em> sides. It is the difference between the
+two sides that is bend-free.)</p>
+<p>Using this trick to jump from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">x = 15</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">x = 17</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h = 1</annotation></semantics></math>),
+we read the speedometer at the halfway point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">x_0 = 16</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>1.638414</mn></mrow><annotation encoding="application/x-tex">y&#39;(16) = \log_{10}(16e) \approx 1.638414</annotation></semantics></math>,
+and add two steps of that speed to the starting height
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>15</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>15</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>15</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>17.641369</mn></mrow><annotation encoding="application/x-tex">y(15) = 15\log_{10}(15) \approx 17.641369</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>17</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>15</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>2</mn><mspace width="0.167em"></mspace><mi>y</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>17.641369</mn><mo>+</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.638414</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>20.918198</mn></mrow><annotation encoding="application/x-tex">y(17) \approx y(15) + 2\,y&#39;(16) = 17.641369 + 2(1.638414) = 20.918198</annotation></semantics></math></p>
+<p>The true value is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>17</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>17</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>17</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>20.917632</mn></mrow><annotation encoding="application/x-tex">y(17) = 17\log_{10}(17) \approx 20.917632</annotation></semantics></math>.
+The halfway guess misses the zero-counter by just 0.000566. That matches
+the leftover term exactly:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>3</mn></mfrac><mi>y</mi><mi>‴</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>−</mo><mfrac displaystyle="false"><mn>1</mn><mn>3</mn></mfrac><mo>⋅</mo><mfrac><mn>1</mn><mrow><msup><mn>16</mn><mn>2</mn></msup><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>≈</mo><mo>−</mo><mn>0.000565</mn></mrow><annotation encoding="application/x-tex">\tfrac{1}{3}y&#39;&#39;&#39;(16) = -\tfrac{1}{3}\cdot\frac{1}{16^2\ln(10)} \approx -0.000565</annotation></semantics></math>.
+On the final gigantic number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>17</mn><mn>17</mn></msup><mo>≈</mo><mn>8.2724</mn><mo>×</mo><msup><mn>10</mn><mn>20</mn></msup></mrow><annotation encoding="application/x-tex">17^{17} \approx 8.2724 \times 10^{20}</annotation></semantics></math>,
+that is an error of about 0.13% (under 0.14%).</p>
+<h3 id="a-shortcut-for-the-w-button-itself">A shortcut for the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+button itself</h3>
+<p>If you are dealing with a huge target
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+and have no calculator with a built-in Lambert
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+button, you can build a shortcut from plain natural logarithms. Start
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><msub><mi>W</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>=</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">W_0(z)\,e^{W_0(z)} = z</annotation></semantics></math>
+(where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>y</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z = y\ln(10)</annotation></semantics></math>)
+and take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ln</mo><annotation encoding="application/x-tex">\ln</annotation></semantics></math>
+of both sides:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mo>ln</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mi>W</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>=</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.278em"></mspace><mo>⇒</mo><mspace width="0.278em"></mspace><msub><mi>W</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mo>ln</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mi>W</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">W_0(z) + \ln\big(W_0(z)\big) = \ln(z) \;\Longrightarrow\; W_0(z) = \ln(z) - \ln\big(W_0(z)\big)</annotation></semantics></math></p>
+<p>When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+is huge,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W_0(z)</annotation></semantics></math>
+is fairly close to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln(z)</annotation></semantics></math>.
+Plugging
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W_0(z) \approx \ln(z)</annotation></semantics></math>
+into the right side gives a better guess,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W_0(z) \approx \ln(z) - \ln(\ln(z))</annotation></semantics></math>.
+Plugging <em>that</em> back in once more gives the famous three-piece
+shortcut:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mo>ln</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>+</mo><mfrac><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>+</mo><mi>O</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W_0(z) = \ln(z) - \ln\big(\ln(z)\big) + \frac{\ln(\ln(z))}{\ln(z)} + O\!\left(\left(\frac{\ln(\ln(z))}{\ln(z)}\right)^{2}\right)</annotation></semantics></math></p>
+<p>Testing it on a <strong>googol</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>x</mi></msup><mo>=</mo><msup><mn>10</mn><mn>100</mn></msup></mrow><annotation encoding="application/x-tex">x^x = 10^{100}</annotation></semantics></math>,
+a 1 with 100 zeros),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>100</mn><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>230.2585</mn></mrow><annotation encoding="application/x-tex">z = 100\ln(10) \approx 230.2585</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>5.4392</mn></mrow><annotation encoding="application/x-tex">\ln(z) \approx 5.4392</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>1.6936</mn></mrow><annotation encoding="application/x-tex">\ln(\ln(z)) \approx 1.6936</annotation></semantics></math>,
+giving</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>5.4392</mn><mo>−</mo><mn>1.6936</mn><mo>+</mo><mfrac><mn>1.6936</mn><mn>5.4392</mn></mfrac><mo>≈</mo><mn>4.0569</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>x</mi><mo>≈</mo><mfrac><mn>230.2585</mn><mn>4.0569</mn></mfrac><mo>≈</mo><mn>56.76</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">W_0(z) \approx 5.4392 - 1.6936 + \frac{1.6936}{5.4392} \approx 4.0569, \qquad x \approx \frac{230.2585}{4.0569} \approx 56.76,</annotation></semantics></math></p>
+<p>within about 0.36% of the true answer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≈</mo><mn>56.9612</mn></mrow><annotation encoding="application/x-tex">x \approx 56.9612</annotation></semantics></math>.</p>
+<h2
+id="iii.-real-world-uses-computer-limits-secret-codes-and-outbreaks">III.
+Real-World Uses: Computer Limits, Secret Codes, and Outbreaks</h2>
+<p>Far from being just a math puzzle,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>x</mi></msup><mo>=</mo><msup><mn>10</mn><mi>y</mi></msup></mrow><annotation encoding="application/x-tex">x^x = 10^y</annotation></semantics></math>
+sets hard limits in the real world whenever a system’s number of choices
+grows at the same time as the number of steps it takes.</p>
+<p><strong>Computers and cybersecurity.</strong> Programs that test
+every possible arrangement of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+items take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">n!</annotation></semantics></math>
+steps, and programs that check every branch of an unrestricted decision
+tree
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+choices at each of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+levels) take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mi>n</mi></msup><annotation encoding="application/x-tex">n^n</annotation></semantics></math>
+steps. The two are tied together by Stirling’s factorial shortcut,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi><mo>≈</mo><msqrt><mrow><mn>2</mn><mi>π</mi><mi>n</mi></mrow></msqrt><mspace width="0.167em"></mspace><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup><mo>=</mo><msup><mi>n</mi><mi>n</mi></msup><mo>⋅</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>n</mi></mrow></msup><msqrt><mrow><mn>2</mn><mi>π</mi><mi>n</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">n! \approx \sqrt{2\pi n}\,(n/e)^n = n^n\cdot e^{-n}\sqrt{2\pi n}</annotation></semantics></math>.
+Every standard 64-bit computer word tops out at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>64</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^{64} - 1</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>64</mn></msup><mo>≈</mo><mn>1.8447</mn><mo>×</mo><msup><mn>10</mn><mn>19</mn></msup></mrow><annotation encoding="application/x-tex">2^{64} \approx 1.8447 \times 10^{19}</annotation></semantics></math>
+is <em>exactly</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>16</mn><mn>16</mn></msup><annotation encoding="application/x-tex">16^{16}</annotation></semantics></math>
+(because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>16</mn><mn>16</mn></msup><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>2</mn><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>16</mn></msup><mo>=</mo><msup><mn>2</mn><mn>64</mn></msup></mrow><annotation encoding="application/x-tex">16^{16} = (2^4)^{16} = 2^{64}</annotation></semantics></math>).
+So
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">n = 15</annotation></semantics></math>
+is the biggest problem size whose full
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mi>n</mi></msup><annotation encoding="application/x-tex">n^n</annotation></semantics></math>
+search space can be counted inside one 64-bit register:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>15</mn><mn>15</mn></msup><mo>≈</mo><mn>4.38</mn><mo>×</mo><msup><mn>10</mn><mn>17</mn></msup></mrow><annotation encoding="application/x-tex">15^{15} \approx 4.38 \times 10^{17}</annotation></semantics></math>
+fits,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>16</mn><mn>16</mn></msup><annotation encoding="application/x-tex">16^{16}</annotation></semantics></math>
+is one too many. That same
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>15</mn><mn>15</mn></msup><annotation encoding="application/x-tex">15^{15}</annotation></semantics></math>
+is also about the age of the universe in seconds
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>4.35</mn><mo>×</mo><msup><mn>10</mn><mn>17</mn></msup></mrow><annotation encoding="application/x-tex">\approx 4.35 \times 10^{17}</annotation></semantics></math>
+s). At one guess per second, sweeping it would take about as long as the
+universe has existed. A real computer is far faster, though: at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>9</mn></msup><annotation encoding="application/x-tex">10^9</annotation></semantics></math>
+guesses per second, even all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>64</mn></msup><annotation encoding="application/x-tex">2^{64}</annotation></semantics></math>
+possibilities take about 585 years, which is why real encryption keys
+use 128 bits or more.</p>
+<p><strong>Physics and heat science (thermodynamics).</strong> The
+messiness (entropy) of a gas of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+identical molecules is measured by Boltzmann’s formula
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msub><mi>k</mi><mi>B</mi></msub><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Ω</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S = k_B\ln(\Omega)</annotation></semantics></math>,
+where the number of arrangements
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Ω</mi><annotation encoding="application/x-tex">\Omega</annotation></semantics></math>
+contains a factor like
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">N!</annotation></semantics></math>,
+whose logarithm is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mi>N</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">\ln(N!) \approx N\ln(N) - N</annotation></semantics></math>.
+The same product rule we used in Section II gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>N</mi></mrow></mfrac><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>N</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>N</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>=</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>−</mo><mn>1</mn><mo>=</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{d}{dN}\big(N\ln(N) - N\big) = \big(\ln(N) + 1\big) - 1 = \ln(N)</annotation></semantics></math>.
+That
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln(N)</annotation></semantics></math>
+is the entropy cost, per molecule, that feeds into the chemical
+potential: the energy price of squeezing one extra molecule into the
+box.</p>
+<p><strong>Disease tracking and viral spread.</strong> In the classic
+SIR epidemic model, the final share of people ever infected,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>∞</mi></msub><annotation encoding="application/x-tex">R_\infty</annotation></semantics></math>,
+obeys the final-size equation</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>R</mi><mi>∞</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><msub><mi>ℛ</mi><mn>0</mn></msub><msub><mi>R</mi><mi>∞</mi></msub></mrow></msup><mo>=</mo><msub><mi>S</mi><mn>0</mn></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">(1 - R_\infty)\,e^{\mathcal{R}_0 R_\infty} = S_0,</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℛ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\mathcal{R}_0</annotation></semantics></math>
+is the basic reproduction number and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mn>0</mn></msub><annotation encoding="application/x-tex">S_0</annotation></semantics></math>
+is the share of people who start out susceptible. Shuffling the symbols
+around turns it into the twin pattern
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><msup><mi>e</mi><mi>w</mi></msup><mo>=</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">w e^{w} = z</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mo>−</mo><msub><mi>ℛ</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>R</mi><mi>∞</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w = -\mathcal{R}_0(1 - R_\infty)</annotation></semantics></math>,
+and the Lambert
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+button from Section I solves it exactly:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>∞</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mrow><msub><mi>W</mi><mn>0</mn></msub><mspace width="-0.167em"></mspace><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mo>−</mo><msub><mi>ℛ</mi><mn>0</mn></msub><mspace width="0.167em"></mspace><msub><mi>S</mi><mn>0</mn></msub><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>ℛ</mi><mn>0</mn></msub></mrow></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><msub><mi>ℛ</mi><mn>0</mn></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">R_\infty = 1 + \frac{W_0\!\big(-\mathcal{R}_0\,S_0\,e^{-\mathcal{R}_0}\big)}{\mathcal{R}_0}.</annotation></semantics></math></p>
+<p>For example, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℛ</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\mathcal{R}_0 = 2</annotation></semantics></math>
+and nearly everyone susceptible
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>0</mn></msub><mo>≈</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">S_0 \approx 1</annotation></semantics></math>),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>∞</mi></msub><mo>≈</mo><mn>0.7968</mn></mrow><annotation encoding="application/x-tex">R_\infty \approx 0.7968</annotation></semantics></math>:
+about 80% of the population is eventually infected if nothing
+intervenes.</p>
+<h2
+id="iv.-stepping-onto-a-2d-map-complex-numbers-and-spiral-parking-garages">IV.
+Stepping Onto a 2D Map: Complex Numbers and Spiral Parking Garages</h2>
+<p>So far
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+has been a regular number on a one-dimensional line. Now widen the
+search onto the <strong>complex plane</strong>, where numbers have two
+coordinates:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></mrow><annotation encoding="application/x-tex">z = a + bi</annotation></semantics></math>,
+an east-west real part
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+plus a north-south imaginary part
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>i</mi></mrow><annotation encoding="application/x-tex">bi</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><msqrt><mrow><mo>−</mo><mn>1</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">i = \sqrt{-1}</annotation></semantics></math>.
+Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi>z</mi></msup><mo>=</mo><msup><mn>10</mn><mi>y</mi></msup></mrow><annotation encoding="application/x-tex">z^z = 10^y</annotation></semantics></math>
+changes dramatically. On the number line,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>x</mi></msup><mo>=</mo><msup><mn>10</mn><mn>18</mn></msup></mrow><annotation encoding="application/x-tex">x^x = 10^{18}</annotation></semantics></math>
+had only one answer
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≈</mo><mn>15.2223</mn></mrow><annotation encoding="application/x-tex">x \approx 15.2223</annotation></semantics></math>).
+On the 2D map, spinning around a full circle
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>
+radians, or 360 degrees) brings you back to where you started
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>w</mi><mo>+</mo><mn>2</mn><mi>π</mi><mi>i</mi><mi>k</mi></mrow></msup><mo>=</mo><msup><mi>e</mi><mi>w</mi></msup></mrow><annotation encoding="application/x-tex">e^{w + 2\pi i k} = e^{w}</annotation></semantics></math>
+for any whole number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>).
+So the equation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><msup><mi>e</mi><mi>w</mi></msup><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">w e^{w} = c</annotation></semantics></math>
+(where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mi>y</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c = y\ln(10)</annotation></semantics></math>)
+splits into <strong>infinitely many answers</strong>, numbered by a
+whole-number “floor” counter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>∈</mo><mi>ℤ</mi></mrow><annotation encoding="application/x-tex">k \in \mathbb{Z}</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>k</mi></msub><mo>=</mo><msup><mi>e</mi><mrow><msub><mi>W</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>ln</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>=</mo><mfrac><mrow><mi>y</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>W</mi><mi>k</mi></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>y</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo><mo>±</mo><mn>1</mn><mo>,</mo><mo>±</mo><mn>2</mn><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">z_k = e^{W_k(y\ln 10)} = \frac{y\ln(10)}{W_k\big(y\ln(10)\big)}, \qquad k = 0, \pm 1, \pm 2, \ldots</annotation></semantics></math></p>
+<figure>
+<img src="assets/figure_2_complex_domain_coloring.png"
+alt="Figure 2. Domain colouring of the principal value of f(z) = z^z = \exp(z\,\mathrm{Ln}\,z) for -5 \le \mathrm{Re}(z) \le 18, -10 \le \mathrm{Im}(z) \le 10. Hue shows the angle \arg(z^z); the light and dark bands repeat once per factor of 10 in |z^z|. The dashed black line is the principal branch cut along \mathrm{Re}(z) \le 0. The dots are the roots z_k of z^z = 10^{18} for k = -12 \ldots +12; the right panel stretches the lower chain about 1000× sideways to show it crossing \mathrm{Re}(z) = 0 at k = \pm 7." />
+<figcaption aria-hidden="true"><strong>Figure 2.</strong> Domain
+colouring of the principal value of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>z</mi><mi>z</mi></msup><mo>=</mo><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">n</mi></mrow><mspace width="0.167em"></mspace><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(z) = z^z = \exp(z\,\mathrm{Ln}\,z)</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>5</mn><mo>≤</mo><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">-5 \le \mathrm{Re}(z) \le 18</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>10</mn><mo>≤</mo><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">m</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">-10 \le \mathrm{Im}(z) \le 10</annotation></semantics></math>.
+Hue shows the angle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>arg</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>z</mi><mi>z</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\arg(z^z)</annotation></semantics></math>;
+the light and dark bands repeat once per factor of 10 in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>z</mi><mi>z</mi></msup><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|z^z|</annotation></semantics></math>.
+The dashed black line is the principal branch cut along
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathrm{Re}(z) \le 0</annotation></semantics></math>.
+The dots are the roots
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>k</mi></msub><annotation encoding="application/x-tex">z_k</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi>z</mi></msup><mo>=</mo><msup><mn>10</mn><mn>18</mn></msup></mrow><annotation encoding="application/x-tex">z^z = 10^{18}</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mo>−</mo><mn>12</mn><mi>…</mi><mo>+</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">k = -12 \ldots +12</annotation></semantics></math>;
+the right panel stretches the lower chain about 1000× sideways to show
+it crossing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathrm{Re}(z) = 0</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mo>±</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">k = \pm 7</annotation></semantics></math>.</figcaption>
+</figure>
+<p>For any positive target
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y &gt; 0</annotation></semantics></math>,
+the ground floor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k = 0</annotation></semantics></math>
+gives our familiar real answer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0</mn></msub><mo>≈</mo><mn>15.2223</mn></mrow><annotation encoding="application/x-tex">z_0 \approx 15.2223</annotation></semantics></math>.
+Every upper or lower floor
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k \ne 0</annotation></semantics></math>)
+pairs up with its opposite
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">-k</annotation></semantics></math>)
+as exact north-and-south mirror twins:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mo>−</mo><mi>k</mi></mrow></msub><mo>=</mo><mover><msub><mi>z</mi><mi>k</mi></msub><mo accent="true">¯</mo></mover></mrow><annotation encoding="application/x-tex">z_{-k} = \overline{z_k}</annotation></semantics></math>.
+Together these dots form two mirror-image chains that curl in from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mn>0</mn></msub><annotation encoding="application/x-tex">z_0</annotation></semantics></math>
+toward the center
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0, 0)</annotation></semantics></math>
+as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>k</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|k|</annotation></semantics></math>
+grows.</p>
+<p>We can see why they close in on the center from the
+large-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+shortcut
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>2</mn><mi>π</mi><mi>i</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">W_k(c) \approx \ln(c) + 2\pi i k</annotation></semantics></math>.
+Dividing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mi>y</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c = y\ln(10)</annotation></semantics></math>
+by a bottom number whose north-south part grows like
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">2\pi k</annotation></semantics></math>
+shrinks the distance from the center in inverse proportion to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>k</mi></msub><mo>≈</mo><mfrac><mrow><mi>y</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo>ln</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>y</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>+</mo><mn>2</mn><mi>π</mi><mi>i</mi><mi>k</mi></mrow></mfrac><mspace width="0.278em"></mspace><mo>⇒</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">m</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mo>−</mo><mfrac><mrow><mi>y</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>2</mn><mi>π</mi><mi>k</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">z_k \approx \frac{y\ln(10)}{\ln\big(y\ln(10)\big) + 2\pi i k} \;\Longrightarrow\; \mathrm{Im}(z_k) \approx -\frac{y\ln(10)}{2\pi k}</annotation></semantics></math></p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi>z</mi></msup><mo>=</mo><msup><mn>10</mn><mn>18</mn></msup></mrow><annotation encoding="application/x-tex">z^z = 10^{18}</annotation></semantics></math>,
+the chains start on the right at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0</mn></msub><mo>≈</mo><mn>15.2223</mn></mrow><annotation encoding="application/x-tex">z_0 \approx 15.2223</annotation></semantics></math>
+and curve inward through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mo>±</mo><mn>1</mn></mrow></msub><mo>≈</mo><mn>2.7947</mn><mo>∓</mo><mn>7.0306</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">z_{\pm 1} \approx 2.7947 \mp 7.0306i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mo>±</mo><mn>2</mn></mrow></msub><mo>≈</mo><mn>0.4334</mn><mo>∓</mo><mn>3.6785</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">z_{\pm 2} \approx 0.4334 \mp 3.6785i</annotation></semantics></math>.
+They cross the north-south line into negative territory at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mo>±</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">k = \pm 7</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mrow><mo>±</mo><mn>7</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mo>−</mo><mn>0.0005</mn></mrow><annotation encoding="application/x-tex">\mathrm{Re}(z_{\pm 7}) \approx -0.0005</annotation></semantics></math>,
+and then run into the center
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0, 0)</annotation></semantics></math>
+from just left of the north-south line, getting closer forever without
+ever landing on it. They do <strong>not</strong> circle the center: the
+compass angle of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>k</mi></msub><annotation encoding="application/x-tex">z_k</annotation></semantics></math>
+never gets past about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>90.5</mn><mi>°</mi></mrow><annotation encoding="application/x-tex">-90.5°</annotation></semantics></math>
+(lower chain) or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>90.5</mn><mi>°</mi></mrow><annotation encoding="application/x-tex">+90.5°</annotation></semantics></math>
+(upper chain), so each chain turns through only about a quarter circle
+in total.</p>
+<h3
+id="reference-table-3-complex-answers-z_k-of-zz-1018-k-0-to-pm-7">Reference
+Table 3: Complex Answers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>k</mi></msub><annotation encoding="application/x-tex">z_k</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi>z</mi></msup><mo>=</mo><msup><mn>10</mn><mn>18</mn></msup></mrow><annotation encoding="application/x-tex">z^z = 10^{18}</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k = 0</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">\pm 7</annotation></semantics></math>)</h3>
+<div class="tablewrap"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Floor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></th>
+<th style="text-align: right;">East-west part
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{Re}(z_k)</annotation></semantics></math></th>
+<th style="text-align: right;">North-south part
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">m</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{Im}(z_k)</annotation></semantics></math></th>
+<th style="text-align: right;">Distance from center
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>z</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert z_k\rvert</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15.2223</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">15.2223</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">±1</td>
+<td style="text-align: right;">2.7947</td>
+<td style="text-align: right;">∓7.0306</td>
+<td style="text-align: right;">7.5657</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">±2</td>
+<td style="text-align: right;">0.4334</td>
+<td style="text-align: right;">∓3.6785</td>
+<td style="text-align: right;">3.7040</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">±3</td>
+<td style="text-align: right;">0.1199</td>
+<td style="text-align: right;">∓2.3857</td>
+<td style="text-align: right;">2.3887</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">±4</td>
+<td style="text-align: right;">0.0420</td>
+<td style="text-align: right;">∓1.7563</td>
+<td style="text-align: right;">1.7568</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">±5</td>
+<td style="text-align: right;">0.0152</td>
+<td style="text-align: right;">∓1.3880</td>
+<td style="text-align: right;">1.3881</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">±6</td>
+<td style="text-align: right;">0.0044</td>
+<td style="text-align: right;">∓1.1471</td>
+<td style="text-align: right;">1.1471</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">±7</td>
+<td style="text-align: right;">−0.0005</td>
+<td style="text-align: right;">∓0.9773</td>
+<td style="text-align: right;">0.9773</td>
+</tr>
+</tbody>
+</table></div>
+<p>At the same time, computing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi>z</mi></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>z</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">z^z = e^{z\ln(z)}</annotation></semantics></math>
+going <em>forward</em> produces infinitely many values for a single spot
+on the map. Writing a complex point using its distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+and compass angle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi><mo>=</mo><mi>r</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">z = a + bi = re^{i\theta}</annotation></semantics></math>,
+its natural logarithm can include any whole number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+of extra full laps around the center:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>+</mo><mn>2</mn><mi>π</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln(z) = \ln(r) + i(\theta + 2\pi n)</annotation></semantics></math>.
+Multiplying this by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></mrow><annotation encoding="application/x-tex">z = a + bi</annotation></semantics></math>
+and expanding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>−</mo><mn>2</mn><mi>π</mi><mi>n</mi><mi>b</mi><mo>+</mo><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>n</mi><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(a + bi)\cdot i(2\pi n) = -2\pi n b + i(2\pi n a)</annotation></semantics></math>
+splits the result into three clear pieces:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi>z</mi></msup><mo>=</mo><msup><mi>e</mi><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mo>ln</mo><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>⋅</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>π</mi><mi>n</mi><mi>b</mi></mrow></msup><mo>⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>n</mi><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>n</mi><mo>∈</mo><mi>ℤ</mi></mrow><annotation encoding="application/x-tex">z^z = e^{(a+bi)\ln_0(z)}\cdot e^{-2\pi n b}\cdot e^{i(2\pi n a)}, \qquad n \in \mathbb{Z}</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>ln</mo><mn>0</mn></msub><annotation encoding="application/x-tex">\ln_0</annotation></semantics></math>
+means the principal logarithm (the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n = 0</annotation></semantics></math>
+lap). Look closely at the middle piece,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>π</mi><mi>n</mi><mi>b</mi></mrow></msup><annotation encoding="application/x-tex">e^{-2\pi n b}</annotation></semantics></math>.
+Whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+is off the east-west equator
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b \ne 0</annotation></semantics></math>),
+taking an extra lap around the center
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n \ne 0</annotation></semantics></math>)
+does not just spin the compass angle of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>z</mi><mi>z</mi></msup><annotation encoding="application/x-tex">z^z</annotation></semantics></math>:
+it physically stretches or shrinks its <strong>size</strong> by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>π</mi><mi>n</mi><mi>b</mi></mrow></msup><annotation encoding="application/x-tex">e^{-2\pi n b}</annotation></semantics></math>.
+To stop
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>z</mi><mi>z</mi></msup><annotation encoding="application/x-tex">z^z</annotation></semantics></math>
+from jumping wildly, mathematicians slice the map along the west equator
+(angle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">\theta = \pi</annotation></semantics></math>,
+called a <strong>branch cut</strong>) and stack infinitely many copies
+of the map like a spiral parking garage, creating a <strong>Riemann
+surface</strong> where walking in a circle around
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0, 0)</annotation></semantics></math>
+smoothly drives you up or down to the next level.</p>
+<p>This is also where the roots
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>k</mi></msub><annotation encoding="application/x-tex">z_k</annotation></semantics></math>
+live. Each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>k</mi></msub><annotation encoding="application/x-tex">z_k</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k \ne 0</annotation></semantics></math>
+solves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi>z</mi></msup><mo>=</mo><msup><mn>10</mn><mn>18</mn></msup></mrow><annotation encoding="application/x-tex">z^z = 10^{18}</annotation></semantics></math>
+on parking level
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">n = k</annotation></semantics></math>,
+not on the ground level. If you type
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>1</mn></msub><mo>≈</mo><mn>2.7947</mn><mo>−</mo><mn>7.0306</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">z_1 \approx 2.7947 - 7.0306i</annotation></semantics></math>
+into a calculator’s principal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>z</mi><mi>z</mi></msup><annotation encoding="application/x-tex">z^z</annotation></semantics></math>,
+you get a small number (about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.018</mn><mo>+</mo><mn>0.063</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">0.018 + 0.063i</annotation></semantics></math>),
+not
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>18</mn></msup><annotation encoding="application/x-tex">10^{18}</annotation></semantics></math>.
+That is why, in Figure 2 (which colours only the ground level), only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mn>0</mn></msub><annotation encoding="application/x-tex">z_0</annotation></semantics></math>
+sits on a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>18</mn></msup><annotation encoding="application/x-tex">10^{18}</annotation></semantics></math>
+contour.</p>
+<h2
+id="v.-the-highest-abstractions-smooth-power-towers-hardy-fields-and-transseries">V.
+The Highest Abstractions: Smooth Power Towers, Hardy Fields, and
+Transseries</h2>
+<p>To climb higher than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>x</mi></msup><annotation encoding="application/x-tex">x^x</annotation></semantics></math>,
+math steps up a ladder of stronger and stronger operations, called
+<strong>hyperoperations</strong>. Adding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+repeatedly gives multiplication
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>⋅</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">x\cdot n</annotation></semantics></math>).
+Multiplying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+repeatedly gives powers
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>n</mi></msup><annotation encoding="application/x-tex">x^n</annotation></semantics></math>).
+Raising
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+to its own power repeatedly builds a <strong>power tower</strong>,
+called <strong>tetration</strong> and written <sup>n</sup>x: so
+<sup>2</sup>x =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>x</mi></msup><annotation encoding="application/x-tex">x^x</annotation></semantics></math>,
+<sup>3</sup>x =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mi>x</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">x^{(x^x)}</annotation></semantics></math>,
+and so on.</p>
+<p>Stretching power towers from whole-number heights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+to fractional heights like <sup>2.5</sup>x requires building the reverse
+tool first: the <strong>super-logarithm</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi></mrow><mi>b</mi></msub><annotation encoding="application/x-tex">\mathrm{slog}_b</annotation></semantics></math>),
+which counts how many times you have to press the logarithm button to
+shrink a giant number down to 1. Just as an ordinary logarithm turns
+multiplication into adding, the super-logarithm turns “raise
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+to this power” into adding 1. That rule is called <strong>Abel’s
+functional equation</strong>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi></mrow><mi>b</mi></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msup><mi>b</mi><mi>x</mi></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi></mrow><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathrm{slog}_b\big(b^x\big) = \mathrm{slog}_b(x) + 1</annotation></semantics></math></p>
+<p>Once you have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi></mrow><mi>b</mi></msub><annotation encoding="application/x-tex">\mathrm{slog}_b</annotation></semantics></math>,
+smooth fractional tetration is just its reverse: <sup>t</sup>b =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi></mrow><mi>b</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{slog}_b^{-1}(t)</annotation></semantics></math>.
+On the regular number line, though, there is a catch. Infinitely many
+wiggly curves obey
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi></mrow><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>b</mi><mi>x</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi></mrow><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathrm{slog}_b(b^x) = \mathrm{slog}_b(x) + 1</annotation></semantics></math>,
+because you can add any repeating wave like
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>sin</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo>⋅</mo><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi></mrow><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sin\big(2\pi\cdot\mathrm{slog}_b(x)\big)</annotation></semantics></math>
+without breaking the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>
+shift rule.</p>
+<p>In 1950, mathematician Hellmuth Kneser built a natural, perfectly
+smooth (real-analytic) way to define fractional power towers, and the
+secret hides back in the 2D complex map. Later work showed that, under
+natural conditions, Kneser’s solution is the only one (Paulsen and
+Cowgill, 2017; not verified here). For any base
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&gt;</mo><msup><mi>e</mi><mrow><mn>1</mn><mi>/</mi><mi>e</mi></mrow></msup><mo>≈</mo><mn>1.4447</mn></mrow><annotation encoding="application/x-tex">b &gt; e^{1/e} \approx 1.4447</annotation></semantics></math>
+(including
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+and 10), the curve
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>b</mi><mi>x</mi></msup><annotation encoding="application/x-tex">b^x</annotation></semantics></math>
+never touches the diagonal line
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y = x</annotation></semantics></math>,
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>b</mi><mi>x</mi></msup><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">b^x = x</annotation></semantics></math>
+has no real answers. On the 2D complex map, however, there are
+infinitely many <strong>fixed points</strong> where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>b</mi><mi>z</mi></msup><mo>=</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">b^z = z</annotation></semantics></math>,
+solved once again by our Lambert
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+button (rewriting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>b</mi><mi>z</mi></msup><mo>=</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">b^z = z</annotation></semantics></math>
+as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mo>−</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>z</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>z</mi></mrow></msup><mo>=</mo><mo>−</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\big(-\ln(b)\,z\big)\,e^{-\ln(b)\,z} = -\ln(b)</annotation></semantics></math>):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>k</mi></msub><mo>=</mo><mo>−</mo><mfrac><mrow><msub><mi>W</mi><mi>k</mi></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mo>−</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>k</mi><mo>∈</mo><mi>ℤ</mi></mrow><annotation encoding="application/x-tex">L_k = -\frac{W_k\big(-\ln(b)\big)}{\ln(b)}, \qquad k \in \mathbb{Z}</annotation></semantics></math></p>
+<p>For base
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">b = e</annotation></semantics></math>,
+the two main fixed points are mirror twins:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><msub><mi>W</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>0.3181</mn><mo>−</mo><mn>1.3372</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">L_0 = -W_0(-1) \approx 0.3181 - 1.3372i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><mover><msub><mi>L</mi><mn>0</mn></msub><mo accent="true">¯</mo></mover><mo>≈</mo><mn>0.3181</mn><mo>+</mo><mn>1.3372</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">L_{-1} = \overline{L_0} \approx 0.3181 + 1.3372i</annotation></semantics></math>.
+Right next to a fixed point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>,
+applying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>↦</mo><msup><mi>e</mi><mi>z</mi></msup></mrow><annotation encoding="application/x-tex">z \mapsto e^{z}</annotation></semantics></math>
+over and over acts just like multiplication by a single constant number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><msup><mi>e</mi><mi>L</mi></msup><mo>=</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">\lambda = e^{L} = L</annotation></semantics></math>,
+a straightening rule known as <strong>Schröder’s equation</strong>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>e</mi><mi>z</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>λ</mi><mspace width="0.167em"></mspace><mi>Ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Psi(e^{z}) = \lambda\,\Psi(z)</annotation></semantics></math>.
+Kneser used the upper fixed point to build a smooth complex
+super-logarithm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mo>+</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha_+(z)</annotation></semantics></math>
+in the northern half of the map, and its mirror twin
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mo>−</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mover><mrow><msub><mi>α</mi><mo>+</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>z</mi><mo accent="true">¯</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mo accent="true">¯</mo></mover></mrow><annotation encoding="application/x-tex">\alpha_-(z) = \overline{\alpha_+(\overline{z})}</annotation></semantics></math>
+in the southern half. He then used a famous geometry theorem, the
+<strong>Riemann Mapping Theorem</strong>, to glue the two halves
+together along the east-west real line, cancelling out all imaginary
+parts to create one smooth real tetration curve <sup>t</sup>e. It places
+<sup>2.5</sup>e at about 179 (not verified here: this uses the published
+value <sup>0.5</sup>e ≈ 1.6463542; the simpler straight-line
+interpolation gives about 181.3), smoothly between <sup>2</sup>e =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>e</mi></msup><mo>≈</mo><mn>15.15</mn></mrow><annotation encoding="application/x-tex">e^e \approx 15.15</annotation></semantics></math>
+and <sup>3</sup>e =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><msup><mi>e</mi><mi>e</mi></msup></msup><mo>≈</mo><mn>3.81</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">e^{e^e} \approx 3.81 \times 10^{6}</annotation></semantics></math>.</p>
+<figure>
+<img src="assets/figure_3_abstraction_ladder.png"
+alt="Figure 3. Left: the abstraction ladder from elementary powers (b^x \leftrightarrow \log_b x) through self-exponentials (x^x \leftrightarrow W_k) and smooth tetration (tb \leftrightarrow \mathrm{slog}_b) to asymptotic algebra (Hardy fields and transseries \mathbb{T}). Right: \log_{10} f(x) for six growth classes on 1.5 \le x \le 6. The Hardy order is a long-run statement: on this short stretch x^x is still below x^2 until x = 2 and below e^x until x = e." />
+<figcaption aria-hidden="true"><strong>Figure 3.</strong> Left: the
+abstraction ladder from elementary powers
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>b</mi><mi>x</mi></msup><mo>↔</mo><msub><mo>log</mo><mi>b</mi></msub><mi>x</mi></mrow><annotation encoding="application/x-tex">b^x \leftrightarrow \log_b x</annotation></semantics></math>)
+through self-exponentials
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>x</mi></msup><mo>↔</mo><msub><mi>W</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">x^x \leftrightarrow W_k</annotation></semantics></math>)
+and smooth tetration (<sup>t</sup>b
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>↔</mo><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi></mrow><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">\leftrightarrow \mathrm{slog}_b</annotation></semantics></math>)
+to asymptotic algebra (Hardy fields and transseries
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝕋</mi><annotation encoding="application/x-tex">\mathbb{T}</annotation></semantics></math>).
+Right:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>10</mn></msub><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log_{10} f(x)</annotation></semantics></math>
+for six growth classes on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">1.5 \le x \le 6</annotation></semantics></math>.
+The Hardy order is a long-run statement: on this short stretch
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>x</mi></msup><annotation encoding="application/x-tex">x^x</annotation></semantics></math>
+is still below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^2</annotation></semantics></math>
+until
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x = 2</annotation></semantics></math>
+and below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mi>x</mi></msup><annotation encoding="application/x-tex">e^x</annotation></semantics></math>
+until
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">x = e</annotation></semantics></math>.</figcaption>
+</figure>
+<p>At the highest peak of modern math, mathematicians stop plugging
+individual numbers into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>x</mi></msup><annotation encoding="application/x-tex">x^x</annotation></semantics></math>
+and instead treat whole growth curves as algebraic building blocks
+inside a <strong>Hardy field</strong>: a strictly ranked system for
+comparing how fast functions race toward infinity. Inside a Hardy field,
+every growth speed holds a permanent rank on an infinite ladder
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>≪</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">f \ll g</annotation></semantics></math>
+means
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>/</mi><mi>g</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f/g \to 0</annotation></semantics></math>):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≪</mo><mo>ln</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≪</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≪</mo><msup><mi>x</mi><mi>c</mi></msup><mo>≪</mo><msup><mi>e</mi><mi>x</mi></msup><mo>≪</mo><msup><mi>x</mi><mi>x</mi></msup><mo>≪</mo><msup><mi>e</mi><msup><mi>e</mi><mi>x</mi></msup></msup><mo>≪</mo><msup><mrow></mrow><mi>x</mi></msup><mi>e</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1 \ll \ln\ln(x) \ll \ln(x) \ll x^{c} \ll e^{x} \ll x^{x} \ll e^{e^{x}} \ll {}^{x}e \qquad (c &gt; 0)</annotation></semantics></math></p>
+<p>To do exact symbolic algebra and calculus across every rung of this
+ladder, mathematicians invented <strong>logarithmic-exponential
+transseries</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝕋</mi><annotation encoding="application/x-tex">\mathbb{T}</annotation></semantics></math>),
+developed by Jean Écalle and, independently, by Lou van den Dries, Angus
+Macintyre and David Marker. An ordinary Taylor series builds curves out
+of simple powers of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>;
+a transseries builds them out of nested chains of exponentials and
+logarithms. Inside
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝕋</mi><annotation encoding="application/x-tex">\mathbb{T}</annotation></semantics></math>,
+the three-piece logarithm shortcut from Section II for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>ln</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W_0(y\ln 10)</annotation></semantics></math>
+is the start of an infinite transseries in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln(z)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln(\ln(z))</annotation></semantics></math>,
+and that full transseries is the <strong>exact symbolic reverse</strong>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>x</mi></msup><annotation encoding="application/x-tex">x^x</annotation></semantics></math>
+inside a self-contained system where every non-wiggling growth speed can
+be differentiated, integrated and reversed without breaking the
+rules.</p>
+<h3
+id="reference-table-4-summary-of-the-mathematical-abstraction-ladder">Reference
+Table 4: Summary of the Mathematical Abstraction Ladder</h3>
+<div class="tablewrap"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>Core idea</th>
+<th>Main rule</th>
+<th>Reverse button</th>
+<th>Where it lives</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1. Elementary</strong></td>
+<td>Normal power
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>b</mi><mi>x</mi></msup><annotation encoding="application/x-tex">b^x</annotation></semantics></math>)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>b</mi><mo>⋅</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x+1) = b\cdot f(x)</annotation></semantics></math></td>
+<td>Logarithm
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mi>b</mi></msub><mi>x</mi></mrow><annotation encoding="application/x-tex">\log_b x</annotation></semantics></math>)</td>
+<td>Line and plane
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℝ</mi><annotation encoding="application/x-tex">\mathbb{R}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℂ</mi><annotation encoding="application/x-tex">\mathbb{C}</annotation></semantics></math>)</td>
+</tr>
+<tr class="even">
+<td><strong>2. Self-exponential</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>x</mi></msup><annotation encoding="application/x-tex">x^x</annotation></semantics></math>
+(= <sup>2</sup>x)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>y</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x\ln(x) = y\ln(10)</annotation></semantics></math></td>
+<td>Lambert
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W_k(z)</annotation></semantics></math>)</td>
+<td>Multi-level Riemann surface</td>
+</tr>
+<tr class="odd">
+<td><strong>3. Tetration</strong></td>
+<td>Power tower (<sup>t</sup>b)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi></mrow><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>b</mi><mi>x</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi></mrow><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathrm{slog}_b(b^x) = \mathrm{slog}_b(x) + 1</annotation></semantics></math></td>
+<td>Super-logarithm
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi></mrow><mi>b</mi></msub><mspace width="0.167em"></mspace><mi>x</mi></mrow><annotation encoding="application/x-tex">\mathrm{slog}_b\,x</annotation></semantics></math>)</td>
+<td>Kneser two-half gluing</td>
+</tr>
+<tr class="even">
+<td><strong>4. Asymptotic algebra</strong></td>
+<td>Growth class
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>f</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>∞</mi></msub><annotation encoding="application/x-tex">[f]_\infty</annotation></semantics></math>)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mi>∞</mi></mrow></msub><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\lim_{x\to\infty} f(x)/g(x)</annotation></semantics></math></td>
+<td>Symbolic reverse in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝕋</mi><annotation encoding="application/x-tex">\mathbb{T}</annotation></semantics></math></td>
+<td>Hardy fields and transseries</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="notes-on-this-edition">Notes on This Edition</h2>
+<p>Every number in this edition was recomputed with
+<code>check_numbers.py</code> (40-digit mpmath, cross-checked against
+<code>scipy.special.lambertw</code>; 201 checks). The following changes
+were made to the previous PDF/Google Docs export.</p>
+<div class="tablewrap"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Where</th>
+<th>Previous text</th>
+<th>This edition</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>§I</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>41.446532</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>2.722760</mn></mrow><annotation encoding="application/x-tex">W_0(41.446532) \approx 2.722760</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>2.722759</mn></mrow><annotation encoding="application/x-tex">\approx 2.722759</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mo>=</mo><mn>2.7227586</mn><mi>…</mi></mrow><annotation encoding="application/x-tex">W_0 = 2.7227586\ldots</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>§II</td>
+<td>Curve “dips below the ruler on the left and rises above on the
+right”</td>
+<td>Bend terms cancel in the difference; the curve is above the midpoint
+tangent on both sides</td>
+<td>The curve bends upward
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>″</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y&#39;&#39; &gt; 0</annotation></semantics></math>)</td>
+</tr>
+<tr class="odd">
+<td>§II</td>
+<td><code>$0.14\%$</code> (raw LaTeX)</td>
+<td>“about 0.13% (under 0.14%)”</td>
+<td>Export glitch; actual error 0.1304%</td>
+</tr>
+<tr class="even">
+<td>§II</td>
+<td>Googol:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mo>≈</mo><mn>4.0570</mn></mrow><annotation encoding="application/x-tex">W_0 \approx 4.0570</annotation></semantics></math>,
+“within <code>$0.35\%$</code>”</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>4.0569</mn></mrow><annotation encoding="application/x-tex">\approx 4.0569</annotation></semantics></math>,
+“about 0.36%”</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mo>≈</mo><mn>4.05695</mn></mrow><annotation encoding="application/x-tex">W_0 \approx 4.05695</annotation></semantics></math>;
+error is 0.359%</td>
+</tr>
+<tr class="odd">
+<td>§III</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>64</mn></msup><annotation encoding="application/x-tex">2^{64}</annotation></semantics></math>
+“sits right next to”
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>16</mn><mn>16</mn></msup><annotation encoding="application/x-tex">16^{16}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>64</mn></msup><mo>=</mo><msup><mn>16</mn><mn>16</mn></msup></mrow><annotation encoding="application/x-tex">2^{64} = 16^{16}</annotation></semantics></math>
+exactly</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>2</mn><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>16</mn></msup><mo>=</mo><msup><mn>2</mn><mn>64</mn></msup></mrow><annotation encoding="application/x-tex">(2^4)^{16} = 2^{64}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>§III</td>
+<td>Brute force “longer than the age of the universe”</td>
+<td>True only at one guess per second;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>64</mn></msup><annotation encoding="application/x-tex">2^{64}</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>9</mn></msup><annotation encoding="application/x-tex">10^9</annotation></semantics></math>/s
+≈ 585 years</td>
+<td>Corrected claim</td>
+</tr>
+<tr class="odd">
+<td>§III</td>
+<td>Chemical potential from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>N</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>ln</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>ln</mo><mi>N</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\frac{d}{dN}(N\ln N) = \ln N + 1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>N</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>ln</mo><mi>N</mi><mo>−</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>ln</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">\frac{d}{dN}(N\ln N - N) = \ln N</annotation></semantics></math></td>
+<td>Stirling’s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">-N</annotation></semantics></math>
+term cancels the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>§III</td>
+<td>“Same Lambert
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+formula” (not shown)</td>
+<td>Explicit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>∞</mi></msub><annotation encoding="application/x-tex">R_\infty</annotation></semantics></math>
+formula and a worked example</td>
+<td>Completeness</td>
+</tr>
+<tr class="odd">
+<td>§IV</td>
+<td>“Double whirlpool … loops infinitely around the center”</td>
+<td>Two mirror-image chains, about a quarter turn each, no looping</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>arg</mo><msub><mi>z</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\arg z_k</annotation></semantics></math>
+stays above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>90.51</mn><mi>°</mi></mrow><annotation encoding="application/x-tex">-90.51°</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k \ge 1</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>§IV</td>
+<td>Table 3 row ±6:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∓</mo><mn>1.1476</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">\mp1.1476i</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>z</mi><mo stretchy="false" form="postfix">|</mo><mo>=</mo><mn>1.1476</mn></mrow><annotation encoding="application/x-tex">\lvert z\rvert = 1.1476</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∓</mo><mn>1.1471</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">\mp1.1471i</annotation></semantics></math>,
+1.1471</td>
+<td>Recomputed</td>
+</tr>
+<tr class="odd">
+<td>§IV</td>
+<td>Table 3 row ±7:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∓</mo><mn>0.9781</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">\mp0.9781i</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>z</mi><mo stretchy="false" form="postfix">|</mo><mo>=</mo><mn>0.9781</mn></mrow><annotation encoding="application/x-tex">\lvert z\rvert = 0.9781</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∓</mo><mn>0.9773</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">\mp0.9773i</annotation></semantics></math>,
+0.9773</td>
+<td>Recomputed</td>
+</tr>
+<tr class="even">
+<td>§IV</td>
+<td>(not stated)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>k</mi></msub><annotation encoding="application/x-tex">z_k</annotation></semantics></math>
+solves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi>z</mi></msup><mo>=</mo><msup><mn>10</mn><mn>18</mn></msup></mrow><annotation encoding="application/x-tex">z^z = 10^{18}</annotation></semantics></math>
+on sheet
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">n = k</annotation></semantics></math></td>
+<td>Explains Figure 2</td>
+</tr>
+<tr class="odd">
+<td>§V</td>
+<td>Raw <code>$^{n}x$</code>, <code>$^{t}b$</code>,
+<code>$z \mapsto e^{z}$</code>, <code>\approx</code>,
+<code>\times</code></td>
+<td>Proper superscripts and symbols</td>
+<td>Export glitch</td>
+</tr>
+<tr class="even">
+<td>§V</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><msub><mi>W</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>0.3181</mn><mo>+</mo><mn>1.3372</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">L_0 = -W_0(-1) \approx 0.3181 + 1.3372i</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>0.3181</mn><mo>−</mo><mn>1.3372</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">\approx 0.3181 - 1.3372i</annotation></semantics></math>;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mrow><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">L_{-1}</annotation></semantics></math>
+is the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>+</mo><annotation encoding="application/x-tex">+</annotation></semantics></math>
+one</td>
+<td>Sign of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">m</mi></mrow><mspace width="0.167em"></mspace><msub><mi>W</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathrm{Im}\,W_0(-1) &gt; 0</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>§V</td>
+<td><sup>2.5</sup>e ≈ 38.07</td>
+<td>≈ 179 (Kneser, literature value, not verified here)</td>
+<td>38.07 would need <sup>0.5</sup>e ≈ 1.29; linear interpolation alone
+gives 181.3</td>
+</tr>
+<tr class="even">
+<td>§V</td>
+<td>Kneser “proved there is only one” natural way</td>
+<td>Kneser built it (1950); uniqueness is later work</td>
+<td>Attribution</td>
+</tr>
+<tr class="odd">
+<td>§V</td>
+<td>Three-piece shortcut “is the exact symbolic reverse”</td>
+<td>It is the start of the full transseries that is the exact
+reverse</td>
+<td>A truncation is not exact</td>
+</tr>
+<tr class="even">
+<td>Table 1</td>
+<td>Exact values for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">x = 14</annotation></semantics></math>–17
+clipped</td>
+<td>Right-aligned, no-wrap column</td>
+<td>Layout</td>
+</tr>
+</tbody>
+</table></div>
+</body>
+</html>
