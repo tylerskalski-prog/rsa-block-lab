@@ -18,6 +18,7 @@ SRC = HERE / "treatise_clean.md"
 TITLE = "Making Sense of x^x: A Complete, Super-Simple Guide With Every Math Step"
 
 CSS = r"""
+<meta name="claude:search" content="A plain-English math guide to the self-power function x^x and the equation x^x = 10^y, solved with the Lambert W function. Readers follow step-by-step derivations, reference tables and three figures covering digit growth, complex roots on a domain-coloured plane, tetration, Hardy fields and transseries. A printable math explainer or treatise.">
 <style>
 :root { --ink:#191919; --ink2:#5f6368; --rule:#dadce0; --head:#e8f0fe; --accent:#1a73e8; }
 html { font-size: 16px; }
