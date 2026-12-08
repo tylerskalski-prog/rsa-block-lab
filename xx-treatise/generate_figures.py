@@ -80,7 +80,7 @@ LANDMARKS = [
     # (x, label, text offset in points)
     (10.0, lambda x, y: f"$10^{{10}}$: $x=10,\\ y={y:.2f}$", (-128, 18)),
     (x_root_real(18.0), lambda x, y: f"$x^x=10^{{18}}$: $x={x:.4f},\\ y={y:.2f}$", (-170, 12)),
-    (16.0, lambda x, y: f"$16^{{16}}=2^{{64}}$ (64-bit ceiling):\n$x=16,\\ y={y:.4f}$", (-40, -58)),
+    (16.0, lambda x, y: f"$16^{{16}}=2^{{64}}$ (64-bit limit):\n$x=16,\\ y={y:.4f}$", (-40, -58)),
 ]
 
 
